@@ -1,0 +1,312 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Developing with GMT — SDK guide</title>
+<style>
+  :root {
+    --bg: #14181d;
+    --bg-soft: #1a2027;
+    --panel: #1f262e;
+    --panel-2: #242c35;
+    --border: #2f3944;
+    --border-strong: #3d4a57;
+    --text: #e8ecef;
+    --text-dim: #a6b2bd;
+    --text-faint: #76828d;
+    --accent: #4cc2c4;
+    --accent-soft: rgba(76, 194, 196, 0.14);
+    --blue: #5b8def;
+    --ok: #7bc47f;
+    --warn: #e2b050;
+    --warn-soft: rgba(226, 176, 80, 0.12);
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 56px 28px 72px; }
+
+  header h1 {
+    font-size: 1.9rem;
+    line-height: 1.2;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  header .kicker {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  header .meta { color: var(--text-dim); font-size: 0.92rem; }
+
+  h2 {
+    font-size: 1.22rem;
+    margin: 3.2rem 0 0.9rem;
+    letter-spacing: -0.01em;
+  }
+  h2 .num { color: var(--accent); font-family: var(--mono); margin-right: 8px; }
+  p { margin: 0.6rem 0; color: var(--text-dim); }
+  p strong, li strong { color: var(--text); }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: var(--text);
+  }
+  ul, ol { margin: 0.7rem 0; padding-left: 1.4rem; }
+  li { margin: 0.4rem 0; color: var(--text-dim); }
+
+  pre {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--text);
+    margin: 1rem 0;
+  }
+  pre .c { color: var(--text-faint); }
+  pre .k { color: #7cb7e8; }
+  pre .s { color: #a8d5a2; }
+
+  /* ---- diagrams ---- */
+  .diagram { margin: 1.4rem 0 0.4rem; font-family: var(--mono); font-size: 0.85rem; }
+  .layer {
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 11px 16px;
+    background: var(--panel);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .layer .lib { color: var(--text); font-weight: 600; white-space: nowrap; }
+  .layer .desc { color: var(--text-faint); }
+  .arrow {
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 0.8rem;
+    padding: 6px 0;
+  }
+
+  /* entry-level cards */
+  .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 1.2rem; }
+  .level {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .level.core { border-top-color: var(--accent); }
+  .level.engine { border-top-color: var(--blue); }
+  .level.app { border-top-color: var(--ok); }
+  .level h3 { margin: 0; font-family: var(--mono); font-size: 0.95rem; }
+  .level .who { color: var(--text-faint); font-size: 0.85rem; min-height: 2.4em; }
+  .level .links {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .level .links .lbl { color: var(--text-faint); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* pipeline */
+  .pipeline { display: flex; align-items: stretch; gap: 0; margin: 1.2rem 0; flex-wrap: wrap; }
+  .stage {
+    flex: 1;
+    min-width: 150px;
+    border: 1px solid var(--border-strong);
+    background: var(--panel);
+    padding: 12px 14px;
+    border-radius: 8px;
+  }
+  .stage + .stage { margin-left: 10px; }
+  .stage .t { color: var(--accent); font-family: var(--mono); font-size: 0.82rem; font-weight: 600; }
+  .stage .d { color: var(--text-faint); font-size: 0.84rem; margin-top: 4px; }
+  .stage .d code { font-size: 0.95em; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-faint); font-weight: 600; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  td { color: var(--text-dim); }
+  td code { color: var(--text); }
+
+  .callout {
+    border: 1px solid var(--warn);
+    background: var(--warn-soft);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 1rem 0;
+  }
+  .callout .title { color: var(--warn); font-weight: 600; font-family: var(--mono); font-size: 0.88rem; }
+  .callout p { margin: 0.35rem 0 0; }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-faint);
+    font-size: 0.85rem;
+  }
+  @media (max-width: 800px) {
+    .levels { grid-template-columns: 1fr; }
+    .stage { min-width: 100%; }
+    .stage + .stage { margin-left: 0; margin-top: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="kicker">GMT · SDK guide</div>
+  <h1>Developing with GMT</h1>
+  <p class="meta">What to include, what to link, and the contract your code must honour —
+    for applications, engine integrations and headless geometry tools.</p>
+</header>
+
+<h2><span class="num">§1</span>Pick your entry level</h2>
+<p>Every consumer compiles against one include root — <code>sdk/Include/gmt</code> (with
+  <code>sdk/Include</code> for Eigen, json and glm). Which headers you reach for depends on
+  what you build:</p>
+
+<div class="levels">
+  <div class="level app">
+    <h3>1 · Full application</h3>
+    <div class="who">A GUI tool like FairForm: open models, run commands, render, undo.</div>
+    <div class="links"><span class="lbl">links</span><br>gmt.lib</div>
+  </div>
+  <div class="level engine">
+    <h3>2 · Engine chain</h3>
+    <div class="who">You want the scene graph and the entities explicitly, module by module.</div>
+    <div class="links"><span class="lbl">links</span><br>gmt_app.lib<br>gmt_renderer.lib<br>gmt_core.lib</div>
+  </div>
+  <div class="level core">
+    <h3>3 · Headless core</h3>
+    <div class="who">Pure mathematics and geometry — no window, no OpenGL, no scene.</div>
+    <div class="links"><span class="lbl">links</span><br>gmt_core.lib</div>
+  </div>
+</div>
+
+<h2><span class="num">§2</span>The three include recipes</h2>
+
+<p><strong>Application level</strong> — the <code>application</code> singleton is the whole command surface
+  (open, draw, trim, fill, undo/redo, transforms):</p>
+<pre><span class="k">#include</span> <span class="s">&lt;GuiInterface/Application.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Graphics/SceneGraph.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Graphics/Engine.h&gt;</span>
+
+<span class="c">// gmt::application::instance()-&gt;read_file(fileName);   … and the rest</span></pre>
+
+<p><strong>Headless core</strong> — the surfaces, the BRep, the trimming and the readers only:</p>
+<pre><span class="k">#include</span> <span class="s">&lt;Geometry/Surf/SurfaceModel.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Geometry/Surf/SurfaceModelFactory.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Geometry/Surf/SurfaceTrimming.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Common/IO/NxFilereader.h&gt;</span></pre>
+
+<p><strong>Engine chain</strong> — the entities, the scene and the renderer seam:</p>
+<pre><span class="k">#include</span> <span class="s">&lt;Graphics/NSidedPatchEntity.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Graphics/SceneGraph.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Interfaces/ISceneRenderer.h&gt;</span></pre>
+
+<h2><span class="num">§3</span>What happens between your include and your link</h2>
+<div class="pipeline">
+  <div class="stage"><div class="t">1 · include</div><div class="d">the header, resolved under <code>sdk/Include/gmt</code></div></div>
+  <div class="stage"><div class="t">2 · compile</div><div class="d">with the <strong>same ABI macro</strong> as the shipped libs: <code>GMT_FLOAT</code> (and C++17 / MSVC)</div></div>
+  <div class="stage"><div class="t">3 · link</div><div class="d">the matching config lib, same CRT (<code>/MTd</code> or <code>/MT</code>)</div></div>
+  <div class="stage"><div class="t">4 · run</div><div class="d">the symbols resolve; the pdbs give you the debug info in the debug builds</div></div>
+</div>
+
+<div class="callout">
+  <div class="title">The one rule that breaks builds silently</div>
+  <p><code>GMT_FLOAT</code> selects whether <code>gmt_real</code> is <code>float</code> or <code>double</code>.
+    The SDK libs are built with it defined — if your translation unit omits it, the symbol
+    signatures no longer match and the linker reports missing externals that look like typos.</p>
+</div>
+
+<h2><span class="num">§4</span>The contract, in one table</h2>
+<table>
+  <tr><th>Requirement</th><th>Value</th><th>Why</th></tr>
+  <tr><td><code>GMT_FLOAT</code></td><td>defined (preprocessor)</td><td>the ABI of <code>gmt_real</code> — must match the libs</td></tr>
+  <tr><td>C runtime</td><td><code>/MTd</code> (debug, debugopt) · <code>/MT</code> (release)</td><td>one CRT per process; mismatch breaks alloc/free across the boundary</td></tr>
+  <tr><td>Language</td><td>C++17, MSVC, x64</td><td>what the libs are built with</td></tr>
+  <tr><td>Header hygiene defines</td><td><code>NOMINMAX</code>, <code>_CRT_SECURE_NO_WARNINGS</code>, <code>_HAS_STD_BYTE=0</code></td><td>the headers expect them (windows.h interplay)</td></tr>
+  <tr><td>OpenGL headers</td><td><code>sdk/Include/opengl</code> on the include path</td><td>only needed at levels 1 and 2</td></tr>
+</table>
+
+<h2><span class="num">§5</span>A consumer CMakeLists, ready to copy</h2>
+<pre>cmake_minimum_required(VERSION 3.15)
+project(my_tool LANGUAGES CXX)
+
+set(SDK "C:/…/Blizzard/sdk")   # your SDK location
+
+add_executable(my_tool main.cpp)
+
+target_include_directories(my_tool PRIVATE
+  ${SDK}/Include
+  ${SDK}/Include/gmt
+  ${SDK}/Include/opengl)          # only for the GUI/engine levels
+
+target_compile_definitions(my_tool PRIVATE
+  GMT_FLOAT NOMINMAX _CRT_SECURE_NO_WARNINGS _HAS_STD_BYTE=0)
+
+# one of the three choices:
+target_link_libraries(my_tool PRIVATE
+  $&lt;IF:$&lt;CONFIG:Release&gt;,${SDK}/lib/gmt/debugopt/X64/gmt.lib,${SDK}/lib/gmt/debug/X64/gmt.lib&gt;)</pre>
+
+<h2><span class="num">§6</span>The library map (recap)</h2>
+<div class="diagram">
+  <div class="layer">
+    <span class="lib">gmt_core</span>
+    <span class="desc">Mathematics · Geometry (surfaces, BRep, trimming) · Common — no GL, headless</span>
+  </div>
+  <div class="arrow">▲ &nbsp;gmt_renderer links gmt_core (the include paths flow down only)</div>
+  <div class="layer">
+    <span class="lib">gmt_renderer</span>
+    <span class="desc">Scene graph · display entities · the GL renderers</span>
+  </div>
+  <div class="arrow">▲ &nbsp;gmt_app links gmt_renderer</div>
+  <div class="layer">
+    <span class="lib">gmt_app</span>
+    <span class="desc">the application — commands, undo, model loading</span>
+  </div>
+  <div class="arrow">▲ &nbsp;gmt.lib = the flat merge of all three (the one-archive convenience)</div>
+</div>
+
+<footer>
+  GMT SDK guide · generated 2026-11-30 · the matching README lives at
+  <code>sdk/lib/gmt/README.txt</code> next to the libraries.
+</footer>
+
+</div>
+</body>
+</html>
