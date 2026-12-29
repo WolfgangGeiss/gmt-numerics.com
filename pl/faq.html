@@ -1,0 +1,332 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ — GMT</title>
+<meta name="description" content="Najczęstsze pytania o GMT: co to jest, jak go linkować i jak go licencjonować.">
+<link rel="alternate" hreflang="en" href="https://gmt-numerics.com/faq.html">
+<link rel="alternate" hreflang="de" href="https://gmt-numerics.com/de/faq.html">
+<link rel="alternate" hreflang="zh" href="https://gmt-numerics.com/zh/faq.html">
+<link rel="alternate" hreflang="fa" href="https://gmt-numerics.com/fa/faq.html">
+<link rel="alternate" hreflang="ko" href="https://gmt-numerics.com/ko/faq.html">
+<link rel="alternate" hreflang="vi" href="https://gmt-numerics.com/vi/faq.html">
+<link rel="alternate" hreflang="fr" href="https://gmt-numerics.com/fr/faq.html">
+<link rel="alternate" hreflang="pl" href="https://gmt-numerics.com/pl/faq.html">
+<link rel="alternate" hreflang="hu" href="https://gmt-numerics.com/hu/faq.html">
+<link rel="alternate" hreflang="x-default" href="https://gmt-numerics.com/faq.html">
+<style>
+  :root {
+    --bg: #14181d;
+    --bg-soft: #1a2027;
+    --panel: #1f262e;
+    --panel-2: #242c35;
+    --border: #2f3944;
+    --border-strong: #3d4a57;
+    --text: #e8ecef;
+    --text-dim: #a6b2bd;
+    --text-faint: #76828d;
+    --accent: #4cc2c4;
+    --accent-soft: rgba(76, 194, 196, 0.14);
+    --blue: #5b8def;
+    --ok: #7bc47f;
+    --warn: #e2b050;
+    --warn-soft: rgba(226, 176, 80, 0.12);
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 56px 28px 72px; }
+
+  header h1 {
+    font-size: 1.9rem;
+    line-height: 1.2;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  header .kicker {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  header .meta { color: var(--text-dim); font-size: 0.92rem; }
+
+  h2 {
+    font-size: 1.22rem;
+    margin: 3.2rem 0 0.9rem;
+    letter-spacing: -0.01em;
+  }
+  h2 .num { color: var(--accent); font-family: var(--mono); margin-right: 8px; }
+  p { margin: 0.6rem 0; color: var(--text-dim); }
+  p strong, li strong { color: var(--text); }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: var(--text);
+  }
+  ul, ol { margin: 0.7rem 0; padding-left: 1.4rem; }
+  li { margin: 0.4rem 0; color: var(--text-dim); }
+
+  pre {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--text);
+    margin: 1rem 0;
+  }
+  pre .c { color: var(--text-faint); }
+  pre .k { color: #7cb7e8; }
+  pre .s { color: #a8d5a2; }
+
+  /* ---- diagrams ---- */
+  .diagram { margin: 1.4rem 0 0.4rem; font-family: var(--mono); font-size: 0.85rem; }
+  .layer {
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 11px 16px;
+    background: var(--panel);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .layer .lib { color: var(--text); font-weight: 600; white-space: nowrap; }
+  .layer .desc { color: var(--text-faint); }
+  .arrow {
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 0.8rem;
+    padding: 6px 0;
+  }
+
+  /* entry-level cards */
+  .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 1.2rem; }
+  .level {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .level.core { border-top-color: var(--accent); }
+  .level.engine { border-top-color: var(--blue); }
+  .level.app { border-top-color: var(--ok); }
+  .level h3 { margin: 0; font-family: var(--mono); font-size: 0.95rem; }
+  .level .who { color: var(--text-faint); font-size: 0.85rem; min-height: 2.4em; }
+  .level .links {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .level .links .lbl { color: var(--text-faint); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* pipeline */
+  .pipeline { display: flex; align-items: stretch; gap: 0; margin: 1.2rem 0; flex-wrap: wrap; }
+  .stage {
+    flex: 1;
+    min-width: 150px;
+    border: 1px solid var(--border-strong);
+    background: var(--panel);
+    padding: 12px 14px;
+    border-radius: 8px;
+  }
+  .stage + .stage { margin-left: 10px; }
+  .stage .t { color: var(--accent); font-family: var(--mono); font-size: 0.82rem; font-weight: 600; }
+  .stage .d { color: var(--text-faint); font-size: 0.84rem; margin-top: 4px; }
+  .stage .d code { font-size: 0.95em; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-faint); font-weight: 600; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  td { color: var(--text-dim); }
+  td code { color: var(--text); }
+
+  .callout {
+    border: 1px solid var(--warn);
+    background: var(--warn-soft);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 1rem 0;
+  }
+  .callout .title { color: var(--warn); font-weight: 600; font-family: var(--mono); font-size: 0.88rem; }
+  .callout p { margin: 0.35rem 0 0; }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-faint);
+    font-size: 0.85rem;
+  }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; }
+  .topbar a { color: var(--text-dim); font-family: var(--mono); font-size: 0.82rem; text-decoration: none; }
+  .topbar a:hover { color: var(--text); }
+  .lang-menu { position: relative; font-family: var(--sans); font-size: 0.86rem; color: var(--text-dim); }
+  .lang-menu > summary {
+    list-style: none; display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px;
+    color: inherit; font-size: 0.86rem; cursor: pointer; white-space: nowrap;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+  .lang-menu > summary::-webkit-details-marker { display: none; }
+  .lang-menu > summary:hover, .lang-menu[open] > summary { color: var(--text); border-color: var(--border-strong); }
+  .lang-menu .chev { font-size: 0.72em; opacity: 0.75; }
+  .lang-menu .lang-list {
+    position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 60;
+    display: flex; flex-direction: column; min-width: 140px; padding: 4px;
+    background: var(--panel); border: 1px solid var(--border-strong);
+    border-radius: 6px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+  .lang-menu .lang-list a, .nav-links .lang-menu .lang-list a {
+    display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px;
+    color: var(--text-dim); font-family: var(--sans); font-size: 0.86rem; white-space: nowrap;
+  }
+  .lang-menu .lang-list a:hover { background: var(--panel-2); color: var(--text); text-decoration: none; }
+  .lang-menu .lang-list a[aria-current="page"] { color: var(--accent); }
+  .flag { width: 18px; height: 12px; border-radius: 2px; flex: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); }
+  @media (max-width: 800px) {
+    .levels { grid-template-columns: 1fr; }
+    .stage { min-width: 100%; }
+    .stage + .stage { margin-left: 0; margin-top: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+
+  .leadquote {
+    border-left: 3px solid var(--accent); background: var(--panel);
+    border-radius: 0 8px 8px 0; padding: 12px 18px 14px; margin: 1.4rem 0;
+  }
+  .leadquote .qt { color: var(--accent); font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .leadquote .lq-lead { margin: 8px 0 2px; color: var(--text-dim); font-size: 0.92rem; }
+  .leadquote blockquote { margin: 4px 0 6px; font-size: 1.35rem; color: var(--text); font-weight: 600; }
+  .leadquote .attrib { color: var(--text-faint); font-size: 0.85rem; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; margin: 1rem 0 0.4rem; }
+  figure.shot { margin: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  figure.shot a { display: block; background: var(--bg-soft); border-bottom: 1px solid var(--border); }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot figcaption { padding: 10px 14px 12px; }
+  figure.shot .t { display: block; font-family: var(--mono); font-size: 0.84rem; color: var(--text); }
+  figure.shot .d { display: block; font-size: 0.82rem; color: var(--text-faint); margin-top: 3px; }
+  html[dir="rtl"] .leadquote { border-left: 0; border-right: 3px solid var(--accent); border-radius: 8px 0 0 8px; }
+  html[dir="rtl"] code { direction: ltr; unicode-bidi: embed; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  .log { margin: 1.4rem 0 0; }
+  .log-item { display: grid; grid-template-columns: 110px 1fr; gap: 18px; padding: 16px 0; border-top: 1px solid var(--border); }
+  .log-date { font-family: var(--mono); font-size: 0.8rem; color: var(--accent); padding-top: 3px; }
+  .log-body h2 { margin: 0 0 4px; font-size: 1.08rem; }
+  .log-body p { margin: 0; }
+  @media (max-width: 640px) { .log-item { grid-template-columns: 1fr; gap: 4px; } }
+  .qa-list { margin-top: 1.4rem; }
+  details.qa { border-top: 1px solid var(--border); padding: 13px 0; }
+  details.qa:last-child { border-bottom: 1px solid var(--border); }
+  details.qa summary { cursor: pointer; color: var(--text); font-weight: 600; }
+  details.qa p { margin: 8px 0 0; }
+  .shot .t a { color: var(--text); text-decoration: none; }
+  .shot .t a:hover { color: var(--accent); }
+  .callout a { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="topbar">
+  <a href="index.html">← GMT</a>
+  <details class="lang-menu">
+    <summary aria-label="Język"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#dc143c"/></svg><span>Polski</span><span class="chev" aria-hidden="true">▾</span></summary>
+    <div class="lang-list">
+      <a href="/faq.html" lang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3.4"/><path d="M0 0L24 16M24 0L0 16" stroke="#c8102e" stroke-width="1.5"/><rect y="5.4" width="24" height="5.2" fill="#fff"/><rect x="8.4" width="7.2" height="16" fill="#fff"/><rect y="6.8" width="24" height="2.4" fill="#c8102e"/><rect x="10.8" width="2.4" height="16" fill="#c8102e"/></svg>English</a>
+      <a href="/de/faq.html" lang="de"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#000"/><rect y="5.33" width="24" height="5.34" fill="#dd0000"/><rect y="10.67" width="24" height="5.33" fill="#ffce00"/></svg>Deutsch</a>
+      <a href="/zh/faq.html" lang="zh"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#de2910"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(4.6 4.4) scale(2.6)"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(8.6 1.7) scale(0.85)"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(9.9 3.4) scale(0.85)"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(9.9 5.9) scale(0.85)"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(8.6 7.6) scale(0.85)"/></svg>中文</a>
+      <a href="/fa/faq.html" lang="fa" dir="rtl"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#239f40"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.33" fill="#da0000"/><path d="M12 6.1c.55.65.85 1.35.85 2.05 0 .8-.4 1.4-.85 1.7-.45-.3-.85-.9-.85-1.7 0-.7.3-1.4.85-2.05z" fill="#da0000"/></svg>فارسی</a>
+      <a href="/ko/faq.html" lang="ko"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4" fill="#cd2e3a"/><path d="M8 8a4 4 0 0 0 8 0 2 2 0 0 0-4 0 2 2 0 0 1-4 0z" fill="#0047a0"/><g fill="#000"><rect x="2" y="2.4" width="4.6" height="1"/><rect x="2" y="4" width="4.6" height="1"/><rect x="2" y="5.6" width="4.6" height="1"/><rect x="17.4" y="2.4" width="4.6" height="1"/><rect x="17.4" y="4" width="4.6" height="1"/><rect x="17.4" y="5.6" width="4.6" height="1"/><rect x="2" y="9.4" width="4.6" height="1"/><rect x="2" y="11" width="4.6" height="1"/><rect x="2" y="12.6" width="4.6" height="1"/><rect x="17.4" y="9.4" width="4.6" height="1"/><rect x="17.4" y="11" width="4.6" height="1"/><rect x="17.4" y="12.6" width="4.6" height="1"/></g></svg>한국어</a>
+      <a href="/vi/faq.html" lang="vi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#da251d"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(12 8) scale(3.9)"/></svg>Tiếng Việt</a>
+      <a href="/fr/faq.html" lang="fr"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#0055a4"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ef4135"/></svg>Français</a>
+      <a href="/pl/faq.html" lang="pl" aria-current="page"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#dc143c"/></svg>Polski</a>
+      <a href="/hu/faq.html" lang="hu"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.33" fill="#ce2939"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.33" fill="#477050"/></svg>Magyar</a>
+    </div>
+  </details>
+</nav>
+
+<header>
+  <div class="kicker">GMT · FAQ</div>
+  <h1>Najczęstsze pytania</h1>
+  <p class="meta">Krótkie odpowiedzi o GMT — co to jest, jak go linkować i jak go zdobyć.</p>
+</header>
+
+<div class="qa-list">
+  <details class="qa">
+    <summary>Czym jest GMT?</summary>
+    <p>GMT to zestaw narzędzi C++17 do modelowania geometrii: dokładne powierzchnie NURBS, dane B-Rep i przycinanie w rdzeniu bez okna, plus graf sceny OpenGL i interaktywna warstwa aplikacji.</p>
+  </details>
+  <details class="qa">
+    <summary>Jakie platformy i kompilatory są obsługiwane?</summary>
+    <p>Windows x64 z MSVC i C++17. Biblioteki to buildy statyczne — /MTd w wersji debug i /MT w release. Pełny kontrakt opisuje <a href="sdk-guide.html">przewodnik SDK</a>.</p>
+  </details>
+  <details class="qa">
+    <summary>Jak podlinkować GMT do mojego projektu?</summary>
+    <p>Kompiluj z jednym katalogiem include <code>sdk/Include/gmt</code> i linkuj <code>gmt_core</code> dla geometrii bez okna albo <code>gmt_renderer</code> i <code>gmt_app</code> dla renderowania i GUI. <a href="sdk-guide.html">Przewodnik SDK</a> zawiera przepisy include i gotowy CMakeLists.</p>
+  </details>
+  <details class="qa">
+    <summary>Czy GMT działa bez okna?</summary>
+    <p>Tak. <code>gmt_core</code> zawiera tylko matematykę i geometrię — bez okna, bez OpenGL i bez grafu sceny — więc działa w narzędziach wsadowych, konwerterach i testach.</p>
+  </details>
+  <details class="qa">
+    <summary>Czy GMT czyta modele NX?</summary>
+    <p>Tak — czytnik NX w <code>gmt_core</code> czyta pliki modeli NX z dokładnymi powierzchniami, strukturą B-Rep i pętlami przycinania. <a href="nx.html">Galeria NX</a>.</p>
+  </details>
+  <details class="qa">
+    <summary>Czym są powierzchnie NURBS biegunowe?</summary>
+    <p>Powierzchnia NURBS biegunowa wypełnia zamkniętą granicę o N bokach jednym regularnym płatkiem. W GMT robi to metoda wypełniania GNURBS dla falistych lub nieplanarnych otworów. <a href="polar-nurbs.html">Galeria NURBS biegunowych</a>.</p>
+  </details>
+  <details class="qa">
+    <summary>Czym jest PCCM?</summary>
+    <p>PCCM (Patching Catmull-Clark Meshes) zamienia powierzchnię podziałową Catmull-Clark na bikubiczne płatki NURBS — C2 na regularnych krawędziach i C1 wokół wierzchołków nadzwyczajnych. <a href="pccm.html">Galeria PCCM</a>.</p>
+  </details>
+  <details class="qa">
+    <summary>Jak licencjonowany jest GMT?</summary>
+    <p>Dwa modele: licencja skompilowanej biblioteki oraz licencja kodu źródłowego z dostawą i wsparciem na miejscu. Zobacz <a href="get-gmt.html">Zdobądź GMT</a>.</p>
+  </details>
+  <details class="qa">
+    <summary>Jak się skontaktować?</summary>
+    <p>Napisz na <a href="mailto:wg@gmt-numerics.com">wg@gmt-numerics.com</a> lub zadzwoń pod <a href="tel:+14236729202">+1 423-672-9202</a>.</p>
+  </details>
+</div>
+
+<footer>
+  GMT · FAQ
+  <span class="foot-contact">Kontakt: <a href="mailto:wg@gmt-numerics.com">wg@gmt-numerics.com</a> · <a href="tel:+14236729202">+1 423-672-9202</a></span>
+</footer>
+
+</div>
+</body>
+</html>
