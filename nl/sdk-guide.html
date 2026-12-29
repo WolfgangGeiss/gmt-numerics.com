@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="GMT SDK-gids — include-recepten, het linkcontract en een CMakeLists van de afnemer.">
+<link rel="canonical" href="https://gmt-numerics.com/nl/sdk-guide.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="GMT Numerics">
+<meta property="og:title" content="Ontwikkelen met GMT — SDK-gids">
+<meta property="og:description" content="GMT SDK-gids — include-recepten, het linkcontract en een CMakeLists van de afnemer.">
+<meta property="og:url" content="https://gmt-numerics.com/nl/sdk-guide.html">
+<meta property="og:image" content="https://gmt-numerics.com/assets/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ontwikkelen met GMT — SDK-gids">
+<meta name="twitter:description" content="GMT SDK-gids — include-recepten, het linkcontract en een CMakeLists van de afnemer.">
+<meta name="twitter:image" content="https://gmt-numerics.com/assets/og-image.png">
+<title>Ontwikkelen met GMT — SDK-gids</title>
+<link rel="alternate" hreflang="en" href="https://gmt-numerics.com/sdk-guide.html">
+<link rel="alternate" hreflang="de" href="https://gmt-numerics.com/de/sdk-guide.html">
+<link rel="alternate" hreflang="zh" href="https://gmt-numerics.com/zh/sdk-guide.html">
+<link rel="alternate" hreflang="fa" href="https://gmt-numerics.com/fa/sdk-guide.html">
+<link rel="alternate" hreflang="ko" href="https://gmt-numerics.com/ko/sdk-guide.html">
+<link rel="alternate" hreflang="vi" href="https://gmt-numerics.com/vi/sdk-guide.html">
+<link rel="alternate" hreflang="fr" href="https://gmt-numerics.com/fr/sdk-guide.html">
+<link rel="alternate" hreflang="pl" href="https://gmt-numerics.com/pl/sdk-guide.html">
+<link rel="alternate" hreflang="hu" href="https://gmt-numerics.com/hu/sdk-guide.html">
+<link rel="alternate" hreflang="ru" href="https://gmt-numerics.com/ru/sdk-guide.html">
+<link rel="alternate" hreflang="da" href="https://gmt-numerics.com/da/sdk-guide.html">
+<link rel="alternate" hreflang="nl" href="https://gmt-numerics.com/nl/sdk-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://gmt-numerics.com/sdk-guide.html">
+<style>
+  :root {
+    --bg: #14181d;
+    --bg-soft: #1a2027;
+    --panel: #1f262e;
+    --panel-2: #242c35;
+    --border: #2f3944;
+    --border-strong: #3d4a57;
+    --text: #e8ecef;
+    --text-dim: #a6b2bd;
+    --text-faint: #76828d;
+    --accent: #4cc2c4;
+    --accent-soft: rgba(76, 194, 196, 0.14);
+    --blue: #5b8def;
+    --ok: #7bc47f;
+    --warn: #e2b050;
+    --warn-soft: rgba(226, 176, 80, 0.12);
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 56px 28px 72px; }
+
+  header h1 {
+    font-size: 1.9rem;
+    line-height: 1.2;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  header .kicker {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  header .meta { color: var(--text-dim); font-size: 0.92rem; }
+
+  h2 {
+    font-size: 1.22rem;
+    margin: 3.2rem 0 0.9rem;
+    letter-spacing: -0.01em;
+  }
+  h2 .num { color: var(--accent); font-family: var(--mono); margin-right: 8px; }
+  p { margin: 0.6rem 0; color: var(--text-dim); }
+  p strong, li strong { color: var(--text); }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: var(--text);
+  }
+  ul, ol { margin: 0.7rem 0; padding-left: 1.4rem; }
+  li { margin: 0.4rem 0; color: var(--text-dim); }
+
+  pre {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--text);
+    margin: 1rem 0;
+  }
+  pre .c { color: var(--text-faint); }
+  pre .k { color: #7cb7e8; }
+  pre .s { color: #a8d5a2; }
+
+  /* ---- diagrams ---- */
+  .diagram { margin: 1.4rem 0 0.4rem; font-family: var(--mono); font-size: 0.85rem; }
+  .layer {
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 11px 16px;
+    background: var(--panel);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .layer .lib { color: var(--text); font-weight: 600; white-space: nowrap; }
+  .layer .desc { color: var(--text-faint); }
+  .arrow {
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 0.8rem;
+    padding: 6px 0;
+  }
+
+  /* entry-level cards */
+  .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 1.2rem; }
+  .level {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .level.core { border-top-color: var(--accent); }
+  .level.engine { border-top-color: var(--blue); }
+  .level.app { border-top-color: var(--ok); }
+  .level h3 { margin: 0; font-family: var(--mono); font-size: 0.95rem; }
+  .level .who { color: var(--text-faint); font-size: 0.85rem; min-height: 2.4em; }
+  .level .links {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .level .links .lbl { color: var(--text-faint); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* pipeline */
+  .pipeline { display: flex; align-items: stretch; gap: 0; margin: 1.2rem 0; flex-wrap: wrap; }
+  .stage {
+    flex: 1;
+    min-width: 150px;
+    border: 1px solid var(--border-strong);
+    background: var(--panel);
+    padding: 12px 14px;
+    border-radius: 8px;
+  }
+  .stage + .stage { margin-left: 10px; }
+  .stage .t { color: var(--accent); font-family: var(--mono); font-size: 0.82rem; font-weight: 600; }
+  .stage .d { color: var(--text-faint); font-size: 0.84rem; margin-top: 4px; }
+  .stage .d code { font-size: 0.95em; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-faint); font-weight: 600; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  td { color: var(--text-dim); }
+  td code { color: var(--text); }
+
+  .callout {
+    border: 1px solid var(--warn);
+    background: var(--warn-soft);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 1rem 0;
+  }
+  .callout .title { color: var(--warn); font-weight: 600; font-family: var(--mono); font-size: 0.88rem; }
+  .callout p { margin: 0.35rem 0 0; }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-faint);
+    font-size: 0.85rem;
+  }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; }
+  .topbar a { color: var(--text-dim); font-family: var(--mono); font-size: 0.82rem; text-decoration: none; }
+  .topbar a:hover { color: var(--text); }
+  .lang-menu { position: relative; font-family: var(--sans); font-size: 0.86rem; color: var(--text-dim); }
+  .lang-menu > summary {
+    list-style: none; display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px;
+    color: inherit; font-size: 0.86rem; cursor: pointer; white-space: nowrap;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+  .lang-menu > summary::-webkit-details-marker { display: none; }
+  .lang-menu > summary:hover, .lang-menu[open] > summary { color: var(--text); border-color: var(--border-strong); }
+  .lang-menu .chev { font-size: 0.72em; opacity: 0.75; }
+  .lang-menu .lang-list {
+    position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 60;
+    display: flex; flex-direction: column; min-width: 140px; padding: 4px;
+    background: var(--panel); border: 1px solid var(--border-strong);
+    border-radius: 6px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+  .lang-menu .lang-list a, .nav-links .lang-menu .lang-list a {
+    display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px;
+    color: var(--text-dim); font-family: var(--sans); font-size: 0.86rem; white-space: nowrap;
+  }
+  .lang-menu .lang-list a:hover { background: var(--panel-2); color: var(--text); text-decoration: none; }
+  .lang-menu .lang-list a[aria-current="page"] { color: var(--accent); }
+  .flag { width: 18px; height: 12px; border-radius: 2px; flex: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); }
+  @media (max-width: 800px) {
+    .levels { grid-template-columns: 1fr; }
+    .stage { min-width: 100%; }
+    .stage + .stage { margin-left: 0; margin-top: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  .wrap p a, .wrap li a { color: var(--accent); text-decoration: none; }
+  .wrap p a:hover, .wrap li a:hover { text-decoration: underline; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="topbar">
+  <a href="index.html">← GMT</a>
+  <details class="lang-menu">
+    <summary aria-label="Taal"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.33" fill="#ae1c28"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.33" fill="#21468b"/></svg><span>Nederlands</span><span class="chev" aria-hidden="true">▾</span></summary>
+    <div class="lang-list">
+      <a href="/sdk-guide.html" lang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3.4"/><path d="M0 0L24 16M24 0L0 16" stroke="#c8102e" stroke-width="1.5"/><rect y="5.4" width="24" height="5.2" fill="#fff"/><rect x="8.4" width="7.2" height="16" fill="#fff"/><rect y="6.8" width="24" height="2.4" fill="#c8102e"/><rect x="10.8" width="2.4" height="16" fill="#c8102e"/></svg>English</a>
+      <a href="/de/sdk-guide.html" lang="de"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#000"/><rect y="5.33" width="24" height="5.34" fill="#dd0000"/><rect y="10.67" width="24" height="5.33" fill="#ffce00"/></svg>Deutsch</a>
+      <a href="/zh/sdk-guide.html" lang="zh"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#de2910"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(4.6 4.4) scale(2.6)"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(8.6 1.7) scale(0.85)"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(9.9 3.4) scale(0.85)"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(9.9 5.9) scale(0.85)"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(8.6 7.6) scale(0.85)"/></svg>中文</a>
+      <a href="/fa/sdk-guide.html" lang="fa" dir="rtl"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#239f40"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.33" fill="#da0000"/><path d="M12 6.1c.55.65.85 1.35.85 2.05 0 .8-.4 1.4-.85 1.7-.45-.3-.85-.9-.85-1.7 0-.7.3-1.4.85-2.05z" fill="#da0000"/></svg>فارسی</a>
+      <a href="/ko/sdk-guide.html" lang="ko"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4" fill="#cd2e3a"/><path d="M8 8a4 4 0 0 0 8 0 2 2 0 0 0-4 0 2 2 0 0 1-4 0z" fill="#0047a0"/><g fill="#000"><rect x="2" y="2.4" width="4.6" height="1"/><rect x="2" y="4" width="4.6" height="1"/><rect x="2" y="5.6" width="4.6" height="1"/><rect x="17.4" y="2.4" width="4.6" height="1"/><rect x="17.4" y="4" width="4.6" height="1"/><rect x="17.4" y="5.6" width="4.6" height="1"/><rect x="2" y="9.4" width="4.6" height="1"/><rect x="2" y="11" width="4.6" height="1"/><rect x="2" y="12.6" width="4.6" height="1"/><rect x="17.4" y="9.4" width="4.6" height="1"/><rect x="17.4" y="11" width="4.6" height="1"/><rect x="17.4" y="12.6" width="4.6" height="1"/></g></svg>한국어</a>
+      <a href="/vi/sdk-guide.html" lang="vi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#da251d"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(12 8) scale(3.9)"/></svg>Tiếng Việt</a>
+      <a href="/fr/sdk-guide.html" lang="fr"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#0055a4"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ef4135"/></svg>Français</a>
+      <a href="/pl/sdk-guide.html" lang="pl"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#dc143c"/></svg>Polski</a>
+      <a href="/hu/sdk-guide.html" lang="hu"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.33" fill="#ce2939"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.33" fill="#477050"/></svg>Magyar</a>
+      <a href="/ru/sdk-guide.html" lang="ru"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.33" fill="#fff"/><rect y="5.33" width="24" height="5.34" fill="#0039a6"/><rect y="10.67" width="24" height="5.33" fill="#d52b1e"/></svg>Русский</a>
+      <a href="/da/sdk-guide.html" lang="da"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#c8102e"/><rect x="7" width="3.2" height="16" fill="#fff"/><rect y="6.4" width="24" height="3.2" fill="#fff"/></svg>Dansk</a>
+      <a href="/nl/sdk-guide.html" lang="nl" aria-current="page"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.33" fill="#ae1c28"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.33" fill="#21468b"/></svg>Nederlands</a>
+    </div>
+  </details>
+</nav>
+
+<header>
+  <div class="kicker">GMT · SDK-gids</div>
+  <h1>Ontwikkelen met GMT</h1>
+  <p class="meta">Wat je moet includen, wat je moet linken en het contract dat je code moet naleven — voor applicaties, engine-integraties en headless geometrietools.</p>
+</header>
+
+<h2><span class="num">§1</span>Kies je instapniveau</h2>
+<p>Elke afnemer compileert tegen één include-root — <code>sdk/Include/gmt</code> (met
+  <code>sdk/Include</code> voor Eigen, json en glm). Welke headers je pakt, hangt af van wat je bouwt:</p>
+
+<div class="levels">
+  <div class="level app">
+    <h3>1 · Volledige applicatie</h3>
+    <div class="who">Een GUI-tool zoals FairForm: modellen openen, opdrachten uitvoeren, renderen, ongedaan maken.</div>
+    <div class="links"><span class="lbl">linkt naar</span><br>gmt.lib</div>
+  </div>
+  <div class="level engine">
+    <h3>2 · Engine-keten</h3>
+    <div class="who">Je wilt de scenegraaf en de entiteiten expliciet, module voor module.</div>
+    <div class="links"><span class="lbl">linkt naar</span><br>gmt_app.lib<br>gmt_renderer.lib<br>gmt_core.lib</div>
+  </div>
+  <div class="level core">
+    <h3>3 · Headless-kern</h3>
+    <div class="who">Pure wiskunde en geometrie — geen venster, geen OpenGL, geen scène.</div>
+    <div class="links"><span class="lbl">linkt naar</span><br>gmt_core.lib</div>
+  </div>
+</div>
+
+<h2><span class="num">§2</span>De drie include-recepten</h2>
+
+<p><strong>Applicatieniveau</strong> — <code>application</code> singleton is het hele opdrachtoppervlak (openen, tekenen, trimmen, vullen, ongedaan/opnieuw, transformaties):</p>
+<pre><span class="k">#include</span> <span class="s">&lt;GuiInterface/Application.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Graphics/SceneGraph.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Graphics/Engine.h&gt;</span>
+
+<span class="c">// gmt::application::instance()-&gt;read_file(fileName); … en de rest</span></pre>
+
+<p><strong>Headless-kern</strong> — alleen de oppervlakken, de BRep, het trimmen en de lezers:</p>
+<pre><span class="k">#include</span> <span class="s">&lt;Geometry/Surf/SurfaceModel.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Geometry/Surf/SurfaceModelFactory.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Geometry/Surf/SurfaceTrimming.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Common/IO/NxFilereader.h&gt;</span></pre>
+
+<p><strong>Engine-keten</strong> — de entiteiten, de scène en de renderer-naad:</p>
+<pre><span class="k">#include</span> <span class="s">&lt;Graphics/NSidedPatchEntity.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Graphics/SceneGraph.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Interfaces/ISceneRenderer.h&gt;</span></pre>
+
+<h2><span class="num">§3</span>Wat er gebeurt tussen je include en je link</h2>
+<div class="pipeline">
+  <div class="stage"><div class="t">1 · include</div><div class="d">de header, gevonden onder <code>sdk/Include/gmt</code></div></div>
+  <div class="stage"><div class="t">2 · compileer</div><div class="d">met de <strong>zelfde ABI-macro</strong> als de meegeleverde libs: <code>GMT_FLOAT</code> (en C++17 / MSVC)</div></div>
+  <div class="stage"><div class="t">3 · link</div><div class="d">de bijpassende config-lib, dezelfde CRT (<code>/MTd</code> of <code>/MT</code>)</div></div>
+  <div class="stage"><div class="t">4 · uitvoeren</div><div class="d">de symbolen worden gevonden; de pdb's geven je de debug-info in de debug-builds</div></div>
+</div>
+
+<div class="callout">
+  <div class="title">De ene regel die builds stil laat breken</div>
+  <p><code>GMT_FLOAT</code> bepaalt of <code>gmt_real</code> is <code>float</code> of <code>double</code>. De SDK-libs zijn met deze macro gedefinieerd gebouwd — als je translation unit hem weglaat, komen de symbool-signaturen niet meer overeen en meldt de linker ontbrekende externals die eruitzien als typefouten.</p>
+</div>
+
+<h2><span class="num">§4</span>Het contract, in één tabel</h2>
+<table>
+  <tr><th>Vereiste</th><th>Waarde</th><th>Waarom</th></tr>
+  <tr><td><code>GMT_FLOAT</code></td><td>gedefinieerd (preprocessor)</td><td>de ABI van <code>gmt_real</code> — moet overeenkomen met de libs</td></tr>
+  <tr><td>C-runtime</td><td><code>/MTd</code> (debug, debugopt) · <code>/MT</code> (release)</td><td>één CRT per proces; een mismatch breekt alloc/free over de grens</td></tr>
+  <tr><td>Taal</td><td>C++17, MSVC, x64</td><td>dat waarmee de libs zijn gebouwd</td></tr>
+  <tr><td>Header-hygiëne definieert</td><td><code>NOMINMAX</code>, <code>_CRT_SECURE_NO_WARNINGS</code>, <code>_HAS_STD_BYTE=0</code></td><td>de headers verwachten ze (samenspel met windows.h)</td></tr>
+  <tr><td>OpenGL-headers</td><td><code>sdk/Include/opengl</code> op het include-pad</td><td>alleen nodig op niveau 1 en 2</td></tr>
+</table>
+
+<h2><span class="num">§5</span>Een CMakeLists van de afnemer, klaar om te kopiëren</h2>
+<pre>cmake_minimum_required(VERSION 3.15)
+project(my_tool LANGUAGES CXX)
+
+set(SDK "C:/…/Blizzard/sdk")   # your SDK location
+
+add_executable(my_tool main.cpp)
+
+target_include_directories(my_tool PRIVATE
+  ${SDK}/Include
+  ${SDK}/Include/gmt
+  ${SDK}/Include/opengl)          # only for the GUI/engine levels
+
+target_compile_definitions(my_tool PRIVATE
+  GMT_FLOAT NOMINMAX _CRT_SECURE_NO_WARNINGS _HAS_STD_BYTE=0)
+
+# one of the three choices:
+target_link_libraries(my_tool PRIVATE
+  $&lt;IF:$&lt;CONFIG:Release&gt;,${SDK}/lib/gmt/debugopt/X64/gmt.lib,${SDK}/lib/gmt/debug/X64/gmt.lib&gt;)</pre>
+
+<h2><span class="num">§6</span>De bibliotheekkaart (samenvatting)</h2>
+<div class="diagram">
+  <div class="layer">
+    <span class="lib">gmt_core</span>
+    <span class="desc">Wiskunde · Geometrie (oppervlakken, BRep, trimmen) · Common — geen GL, headless</span>
+  </div>
+  <div class="arrow">▲ &nbsp;gmt_renderer linkt gmt_core (de include-paden lopen alleen omlaag)</div>
+  <div class="layer">
+    <span class="lib">gmt_renderer</span>
+    <span class="desc">Scenegraaf · display-entiteiten · de GL-renderers</span>
+  </div>
+  <div class="arrow">▲ &nbsp;gmt_app linkt gmt_renderer</div>
+  <div class="layer">
+    <span class="lib">gmt_app</span>
+    <span class="desc">de applicatie — opdrachten, ongedaan maken, modellen laden</span>
+  </div>
+  <div class="arrow">▲ &nbsp;gmt.lib = de platte samenvoeging van alle drie (het gemak van één archief)</div>
+</div>
+
+<footer>
+  GMT SDK-gids · gegenereerd 2026-11-30 · de bijpassende README staat in
+  <code>sdk/lib/gmt/README.txt</code> naast de bibliotheken.
+  <span class="foot-contact">Contact: <a href="mailto:wg@gmt-numerics.com">wg@gmt-numerics.com</a> · <a href="tel:+14236729202">+1 423-672-9202</a></span>
+</footer>
+
+</div>
+</body>
+</html>

@@ -2,6 +2,18 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://gmt-numerics.com/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gmt-numerics.com/about.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/da/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/da/about.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/da/docs.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/da/faq.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/da/gallery.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/da/get-gmt.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/da/nx.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/da/pccm.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/da/polar-nurbs.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/da/presentation.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/da/sdk-guide.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/da/whats-new.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gmt-numerics.com/de/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gmt-numerics.com/de/about.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gmt-numerics.com/de/docs.html</loc><lastmod>2026-12-29</lastmod></url>
@@ -66,6 +78,18 @@
   <url><loc>https://gmt-numerics.com/ko/presentation.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gmt-numerics.com/ko/sdk-guide.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gmt-numerics.com/ko/whats-new.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/nl/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/nl/about.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/nl/docs.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/nl/faq.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/nl/gallery.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/nl/get-gmt.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/nl/nx.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/nl/pccm.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/nl/polar-nurbs.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/nl/presentation.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/nl/sdk-guide.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/nl/whats-new.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gmt-numerics.com/nx.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gmt-numerics.com/pccm.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gmt-numerics.com/pl/</loc><lastmod>2026-12-29</lastmod></url>
@@ -82,6 +106,18 @@
   <url><loc>https://gmt-numerics.com/pl/whats-new.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gmt-numerics.com/polar-nurbs.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gmt-numerics.com/presentation.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/ru/</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/ru/about.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/ru/docs.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/ru/faq.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/ru/gallery.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/ru/get-gmt.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/ru/nx.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/ru/pccm.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/ru/polar-nurbs.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/ru/presentation.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/ru/sdk-guide.html</loc><lastmod>2026-12-29</lastmod></url>
+  <url><loc>https://gmt-numerics.com/ru/whats-new.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gmt-numerics.com/sdk-guide.html</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gmt-numerics.com/vi/</loc><lastmod>2026-12-29</lastmod></url>
   <url><loc>https://gmt-numerics.com/vi/about.html</loc><lastmod>2026-12-29</lastmod></url>
