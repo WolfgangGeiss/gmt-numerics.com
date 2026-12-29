@@ -218,6 +218,8 @@
   @media (prefers-reduced-motion: reduce) {
     * { transition: none !important; animation: none !important; }
   }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
 </style>
 </head>
 <body>
@@ -354,6 +356,7 @@ target_link_libraries(my_tool PRIVATE
 <footer>
   Przewodnik SDK GMT · wygenerowano 2026-11-30 · pasujący README znajduje się w
   <code>sdk/lib/gmt/README.txt</code> obok bibliotek.
+  <span class="foot-contact">Kontakt: <a href="mailto:wg@gmt-numerics.com">wg@gmt-numerics.com</a> · <a href="tel:+14236729202">+1 423-672-9202</a></span>
 </footer>
 
 </div>
