@@ -1,0 +1,339 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Charger des modèles NX — GMT</title>
+<meta name="description" content="Captures de deux modèles NX chargés par GMT — non découpés, découpés, remplis et analysés en zébrure.">
+<link rel="alternate" hreflang="en" href="https://gmt-numerics.com/nx.html">
+<link rel="alternate" hreflang="de" href="https://gmt-numerics.com/de/nx.html">
+<link rel="alternate" hreflang="zh" href="https://gmt-numerics.com/zh/nx.html">
+<link rel="alternate" hreflang="fa" href="https://gmt-numerics.com/fa/nx.html">
+<link rel="alternate" hreflang="ko" href="https://gmt-numerics.com/ko/nx.html">
+<link rel="alternate" hreflang="vi" href="https://gmt-numerics.com/vi/nx.html">
+<link rel="alternate" hreflang="fr" href="https://gmt-numerics.com/fr/nx.html">
+<link rel="alternate" hreflang="pl" href="https://gmt-numerics.com/pl/nx.html">
+<link rel="alternate" hreflang="hu" href="https://gmt-numerics.com/hu/nx.html">
+<link rel="alternate" hreflang="x-default" href="https://gmt-numerics.com/nx.html">
+<style>
+  :root {
+    --bg: #14181d;
+    --bg-soft: #1a2027;
+    --panel: #1f262e;
+    --panel-2: #242c35;
+    --border: #2f3944;
+    --border-strong: #3d4a57;
+    --text: #e8ecef;
+    --text-dim: #a6b2bd;
+    --text-faint: #76828d;
+    --accent: #4cc2c4;
+    --accent-soft: rgba(76, 194, 196, 0.14);
+    --blue: #5b8def;
+    --ok: #7bc47f;
+    --warn: #e2b050;
+    --warn-soft: rgba(226, 176, 80, 0.12);
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 56px 28px 72px; }
+
+  header h1 {
+    font-size: 1.9rem;
+    line-height: 1.2;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  header .kicker {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  header .meta { color: var(--text-dim); font-size: 0.92rem; }
+
+  h2 {
+    font-size: 1.22rem;
+    margin: 3.2rem 0 0.9rem;
+    letter-spacing: -0.01em;
+  }
+  h2 .num { color: var(--accent); font-family: var(--mono); margin-right: 8px; }
+  p { margin: 0.6rem 0; color: var(--text-dim); }
+  p strong, li strong { color: var(--text); }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: var(--text);
+  }
+  ul, ol { margin: 0.7rem 0; padding-left: 1.4rem; }
+  li { margin: 0.4rem 0; color: var(--text-dim); }
+
+  pre {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--text);
+    margin: 1rem 0;
+  }
+  pre .c { color: var(--text-faint); }
+  pre .k { color: #7cb7e8; }
+  pre .s { color: #a8d5a2; }
+
+  /* ---- diagrams ---- */
+  .diagram { margin: 1.4rem 0 0.4rem; font-family: var(--mono); font-size: 0.85rem; }
+  .layer {
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 11px 16px;
+    background: var(--panel);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .layer .lib { color: var(--text); font-weight: 600; white-space: nowrap; }
+  .layer .desc { color: var(--text-faint); }
+  .arrow {
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 0.8rem;
+    padding: 6px 0;
+  }
+
+  /* entry-level cards */
+  .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 1.2rem; }
+  .level {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .level.core { border-top-color: var(--accent); }
+  .level.engine { border-top-color: var(--blue); }
+  .level.app { border-top-color: var(--ok); }
+  .level h3 { margin: 0; font-family: var(--mono); font-size: 0.95rem; }
+  .level .who { color: var(--text-faint); font-size: 0.85rem; min-height: 2.4em; }
+  .level .links {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .level .links .lbl { color: var(--text-faint); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* pipeline */
+  .pipeline { display: flex; align-items: stretch; gap: 0; margin: 1.2rem 0; flex-wrap: wrap; }
+  .stage {
+    flex: 1;
+    min-width: 150px;
+    border: 1px solid var(--border-strong);
+    background: var(--panel);
+    padding: 12px 14px;
+    border-radius: 8px;
+  }
+  .stage + .stage { margin-left: 10px; }
+  .stage .t { color: var(--accent); font-family: var(--mono); font-size: 0.82rem; font-weight: 600; }
+  .stage .d { color: var(--text-faint); font-size: 0.84rem; margin-top: 4px; }
+  .stage .d code { font-size: 0.95em; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-faint); font-weight: 600; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  td { color: var(--text-dim); }
+  td code { color: var(--text); }
+
+  .callout {
+    border: 1px solid var(--warn);
+    background: var(--warn-soft);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 1rem 0;
+  }
+  .callout .title { color: var(--warn); font-weight: 600; font-family: var(--mono); font-size: 0.88rem; }
+  .callout p { margin: 0.35rem 0 0; }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-faint);
+    font-size: 0.85rem;
+  }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; }
+  .topbar a { color: var(--text-dim); font-family: var(--mono); font-size: 0.82rem; text-decoration: none; }
+  .topbar a:hover { color: var(--text); }
+  .lang-menu { position: relative; font-family: var(--sans); font-size: 0.86rem; color: var(--text-dim); }
+  .lang-menu > summary {
+    list-style: none; display: inline-flex; align-items: center; gap: 6px;
+    padding: 4px 8px; border: 1px solid var(--border); border-radius: 6px;
+    color: inherit; font-size: 0.86rem; cursor: pointer; white-space: nowrap;
+    transition: color 160ms ease, border-color 160ms ease;
+  }
+  .lang-menu > summary::-webkit-details-marker { display: none; }
+  .lang-menu > summary:hover, .lang-menu[open] > summary { color: var(--text); border-color: var(--border-strong); }
+  .lang-menu .chev { font-size: 0.72em; opacity: 0.75; }
+  .lang-menu .lang-list {
+    position: absolute; inset-inline-end: 0; top: calc(100% + 6px); z-index: 60;
+    display: flex; flex-direction: column; min-width: 140px; padding: 4px;
+    background: var(--panel); border: 1px solid var(--border-strong);
+    border-radius: 6px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+  }
+  .lang-menu .lang-list a, .nav-links .lang-menu .lang-list a {
+    display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-radius: 6px;
+    color: var(--text-dim); font-family: var(--sans); font-size: 0.86rem; white-space: nowrap;
+  }
+  .lang-menu .lang-list a:hover { background: var(--panel-2); color: var(--text); text-decoration: none; }
+  .lang-menu .lang-list a[aria-current="page"] { color: var(--accent); }
+  .flag { width: 18px; height: 12px; border-radius: 2px; flex: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); }
+  @media (max-width: 800px) {
+    .levels { grid-template-columns: 1fr; }
+    .stage { min-width: 100%; }
+    .stage + .stage { margin-left: 0; margin-top: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+
+  .leadquote {
+    border-left: 3px solid var(--accent); background: var(--panel);
+    border-radius: 0 8px 8px 0; padding: 12px 18px 14px; margin: 1.4rem 0;
+  }
+  .leadquote .qt { color: var(--accent); font-family: var(--mono); font-size: 0.82rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  .leadquote .lq-lead { margin: 8px 0 2px; color: var(--text-dim); font-size: 0.92rem; }
+  .leadquote blockquote { margin: 4px 0 6px; font-size: 1.35rem; color: var(--text); font-weight: 600; }
+  .leadquote .attrib { color: var(--text-faint); font-size: 0.85rem; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 18px; margin: 1rem 0 0.4rem; }
+  figure.shot { margin: 0; background: var(--panel); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+  figure.shot a { display: block; background: var(--bg-soft); border-bottom: 1px solid var(--border); }
+  figure.shot img { display: block; width: 100%; height: auto; }
+  figure.shot figcaption { padding: 10px 14px 12px; }
+  figure.shot .t { display: block; font-family: var(--mono); font-size: 0.84rem; color: var(--text); }
+  figure.shot .d { display: block; font-size: 0.82rem; color: var(--text-faint); margin-top: 3px; }
+  html[dir="rtl"] .leadquote { border-left: 0; border-right: 3px solid var(--accent); border-radius: 8px 0 0 8px; }
+  html[dir="rtl"] code { direction: ltr; unicode-bidi: embed; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="topbar">
+  <a href="index.html">← GMT</a>
+  <details class="lang-menu">
+    <summary aria-label="Langue"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#0055a4"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ef4135"/></svg><span>Français</span><span class="chev" aria-hidden="true">▾</span></summary>
+    <div class="lang-list">
+      <a href="/nx.html" lang="en"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#012169"/><path d="M0 0L24 16M24 0L0 16" stroke="#fff" stroke-width="3.4"/><path d="M0 0L24 16M24 0L0 16" stroke="#c8102e" stroke-width="1.5"/><rect y="5.4" width="24" height="5.2" fill="#fff"/><rect x="8.4" width="7.2" height="16" fill="#fff"/><rect y="6.8" width="24" height="2.4" fill="#c8102e"/><rect x="10.8" width="2.4" height="16" fill="#c8102e"/></svg>English</a>
+      <a href="/de/nx.html" lang="de"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#000"/><rect y="5.33" width="24" height="5.34" fill="#dd0000"/><rect y="10.67" width="24" height="5.33" fill="#ffce00"/></svg>Deutsch</a>
+      <a href="/zh/nx.html" lang="zh"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#de2910"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(4.6 4.4) scale(2.6)"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(8.6 1.7) scale(0.85)"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(9.9 3.4) scale(0.85)"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(9.9 5.9) scale(0.85)"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(8.6 7.6) scale(0.85)"/></svg>中文</a>
+      <a href="/fa/nx.html" lang="fa" dir="rtl"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#239f40"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.33" fill="#da0000"/><path d="M12 6.1c.55.65.85 1.35.85 2.05 0 .8-.4 1.4-.85 1.7-.45-.3-.85-.9-.85-1.7 0-.7.3-1.4.85-2.05z" fill="#da0000"/></svg>فارسی</a>
+      <a href="/ko/nx.html" lang="ko"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#fff"/><circle cx="12" cy="8" r="4" fill="#cd2e3a"/><path d="M8 8a4 4 0 0 0 8 0 2 2 0 0 0-4 0 2 2 0 0 1-4 0z" fill="#0047a0"/><g fill="#000"><rect x="2" y="2.4" width="4.6" height="1"/><rect x="2" y="4" width="4.6" height="1"/><rect x="2" y="5.6" width="4.6" height="1"/><rect x="17.4" y="2.4" width="4.6" height="1"/><rect x="17.4" y="4" width="4.6" height="1"/><rect x="17.4" y="5.6" width="4.6" height="1"/><rect x="2" y="9.4" width="4.6" height="1"/><rect x="2" y="11" width="4.6" height="1"/><rect x="2" y="12.6" width="4.6" height="1"/><rect x="17.4" y="9.4" width="4.6" height="1"/><rect x="17.4" y="11" width="4.6" height="1"/><rect x="17.4" y="12.6" width="4.6" height="1"/></g></svg>한국어</a>
+      <a href="/vi/nx.html" lang="vi"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="16" fill="#da251d"/><polygon fill="#ffde00" points="0,-1 0.2245,-0.309 0.951,-0.309 0.363,0.118 0.588,0.809 0,0.382 -0.588,0.809 -0.363,0.118 -0.951,-0.309 -0.2245,-0.309" transform="translate(12 8) scale(3.9)"/></svg>Tiếng Việt</a>
+      <a href="/fr/nx.html" lang="fr" aria-current="page"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="8" height="16" fill="#0055a4"/><rect x="8" width="8" height="16" fill="#fff"/><rect x="16" width="8" height="16" fill="#ef4135"/></svg>Français</a>
+      <a href="/pl/nx.html" lang="pl"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="8" fill="#fff"/><rect y="8" width="24" height="8" fill="#dc143c"/></svg>Polski</a>
+      <a href="/hu/nx.html" lang="hu"><svg class="flag" viewBox="0 0 24 16" aria-hidden="true"><rect width="24" height="5.33" fill="#ce2939"/><rect y="5.33" width="24" height="5.34" fill="#fff"/><rect y="10.67" width="24" height="5.33" fill="#477050"/></svg>Magyar</a>
+    </div>
+  </details>
+</nav>
+
+<header>
+  <div class="kicker">GMT · modèles NX</div>
+  <h1>Charger des modèles NX</h1>
+  <p class="meta">Captures de deux modèles NX lus, découpés et rendus par GMT.</p>
+</header>
+
+<p>GMT lit directement les fichiers de modèle NX via le lecteur NX de <code>gmt_core</code>. Les surfaces arrivent en géométrie NURBS exacte, avec leur structure BRep et leurs boucles de découpe intactes — sans étape de traduction, sans approximation.</p>
+<p>Les captures ci-dessous montrent deux modèles lus depuis NX et rendus dans GMT : les surfaces non découpées, le résultat découpé, les ouvertures remplies par des patchs polaires à N côtés, et une analyse zébrée du remplissage.</p>
+
+<div class="leadquote">
+  <div class="qt">Ce qu’en disent les développeurs NX</div>
+  <p class="lq-lead">Les modèles ont été montrés à des développeurs NX. Leur verdict :</p>
+  <blockquote>« Très bien. »</blockquote>
+  <div class="attrib">— développeurs NX</div>
+</div>
+
+<h2><span class="num">§1</span>Modèle 1</h2>
+<p>Surface découpée, ouvertures remplies et analyse zébrée.</p>
+<div class="gallery">
+  <figure class="shot">
+    <a href="/assets/nx/m1-untrimmed.png" target="_blank" rel="noopener"><img src="/assets/nx/m1-untrimmed.png" alt="Modèle non découpé — Les surfaces NX telles que lues — exactes, avant découpe." loading="lazy"></a>
+    <figcaption><span class="t">Modèle non découpé</span><span class="d">Les surfaces NX telles que lues — exactes, avant découpe.</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/assets/nx/m1-trimmed.png" target="_blank" rel="noopener"><img src="/assets/nx/m1-trimmed.png" alt="Modèle découpé — Découpe appliquée : les faces suivent les boucles de découpe NX." loading="lazy"></a>
+    <figcaption><span class="t">Modèle découpé</span><span class="d">Découpe appliquée : les faces suivent les boucles de découpe NX.</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/assets/nx/m1-filled.png" target="_blank" rel="noopener"><img src="/assets/nx/m1-filled.png" alt="Modèle découpé, rempli — Le modèle découpé après remplissage des ouvertures par des patchs polaires à N côtés." loading="lazy"></a>
+    <figcaption><span class="t">Modèle découpé, rempli</span><span class="d">Le modèle découpé après remplissage des ouvertures par des patchs polaires à N côtés.</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/assets/nx/m1-zebra-fill.png" target="_blank" rel="noopener"><img src="/assets/nx/m1-zebra-fill.png" alt="Rendu zébré des patchs de remplissage — Analyse zébrée sur les patchs de remplissage." loading="lazy"></a>
+    <figcaption><span class="t">Rendu zébré des patchs de remplissage</span><span class="d">Analyse zébrée sur les patchs de remplissage.</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/assets/nx/m1-view1.png" target="_blank" rel="noopener"><img src="/assets/nx/m1-view1.png" alt="Fenêtre de vue — Le modèle chargé dans une session GMT." loading="lazy"></a>
+    <figcaption><span class="t">Fenêtre de vue</span><span class="d">Le modèle chargé dans une session GMT.</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/assets/nx/m1-view2.png" target="_blank" rel="noopener"><img src="/assets/nx/m1-view2.png" alt="Détail de la vue — Vue rapprochée du modèle chargé." loading="lazy"></a>
+    <figcaption><span class="t">Détail de la vue</span><span class="d">Vue rapprochée du modèle chargé.</span></figcaption>
+  </figure>
+</div>
+
+<h2><span class="num">§2</span>Modèle 2</h2>
+<p>Un second modèle NX, chargé et rendu dans GMT.</p>
+<div class="gallery">
+  <figure class="shot">
+    <a href="/assets/nx/m2-view1.png" target="_blank" rel="noopener"><img src="/assets/nx/m2-view1.png" alt="Vue 1" loading="lazy"></a>
+    <figcaption><span class="t">Vue 1</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/assets/nx/m2-view2.png" target="_blank" rel="noopener"><img src="/assets/nx/m2-view2.png" alt="Vue 2" loading="lazy"></a>
+    <figcaption><span class="t">Vue 2</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/assets/nx/m2-view3.png" target="_blank" rel="noopener"><img src="/assets/nx/m2-view3.png" alt="Vue 3" loading="lazy"></a>
+    <figcaption><span class="t">Vue 3</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/assets/nx/m2-view4.png" target="_blank" rel="noopener"><img src="/assets/nx/m2-view4.png" alt="Vue 4" loading="lazy"></a>
+    <figcaption><span class="t">Vue 4</span></figcaption>
+  </figure>
+  <figure class="shot">
+    <a href="/assets/nx/m2-view5.png" target="_blank" rel="noopener"><img src="/assets/nx/m2-view5.png" alt="Vue 5" loading="lazy"></a>
+    <figcaption><span class="t">Vue 5</span></figcaption>
+  </figure>
+</div>
+
+<footer>
+  GMT · modèles NX · captures du 2026-12-29
+</footer>
+
+</div>
+</body>
+</html>
