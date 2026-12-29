@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Developing with GMT — SDK guide</title>
+<link rel="alternate" hreflang="en" href="https://gmt-numerics.com/sdk-guide.html">
+<link rel="alternate" hreflang="de" href="https://gmt-numerics.com/de/sdk-guide.html">
+<link rel="alternate" hreflang="zh" href="https://gmt-numerics.com/zh/sdk-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://gmt-numerics.com/sdk-guide.html">
 <style>
   :root {
     --bg: #14181d;
@@ -174,6 +178,15 @@
     color: var(--text-faint);
     font-size: 0.85rem;
   }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; }
+  .topbar a { color: var(--text-dim); font-family: var(--mono); font-size: 0.82rem; text-decoration: none; }
+  .topbar a:hover { color: var(--text); }
+  .lang-select {
+    background: var(--panel); color: var(--text-dim);
+    border: 1px solid var(--border); border-radius: 6px;
+    font: inherit; font-size: 0.8rem; padding: 4px 8px; cursor: pointer;
+  }
+  .lang-select:hover { color: var(--text); border-color: var(--border-strong); }
   @media (max-width: 800px) {
     .levels { grid-template-columns: 1fr; }
     .stage { min-width: 100%; }
@@ -186,6 +199,15 @@
 </head>
 <body>
 <div class="wrap">
+
+<nav class="topbar">
+  <a href="index.html">← GMT</a>
+  <select class="lang-select" aria-label="Language" onchange="location.href=this.value">
+    <option value="/sdk-guide.html" selected>English</option>
+    <option value="/de/sdk-guide.html">Deutsch</option>
+    <option value="/zh/sdk-guide.html">中文</option>
+  </select>
+</nav>
 
 <header>
   <div class="kicker">GMT · SDK guide</div>

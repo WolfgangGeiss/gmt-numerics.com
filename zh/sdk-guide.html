@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>使用 GMT 开发 — SDK 指南</title>
+<link rel="alternate" hreflang="en" href="https://gmt-numerics.com/sdk-guide.html">
+<link rel="alternate" hreflang="de" href="https://gmt-numerics.com/de/sdk-guide.html">
+<link rel="alternate" hreflang="zh" href="https://gmt-numerics.com/zh/sdk-guide.html">
+<link rel="alternate" hreflang="x-default" href="https://gmt-numerics.com/sdk-guide.html">
+<style>
+  :root {
+    --bg: #14181d;
+    --bg-soft: #1a2027;
+    --panel: #1f262e;
+    --panel-2: #242c35;
+    --border: #2f3944;
+    --border-strong: #3d4a57;
+    --text: #e8ecef;
+    --text-dim: #a6b2bd;
+    --text-faint: #76828d;
+    --accent: #4cc2c4;
+    --accent-soft: rgba(76, 194, 196, 0.14);
+    --blue: #5b8def;
+    --ok: #7bc47f;
+    --warn: #e2b050;
+    --warn-soft: rgba(226, 176, 80, 0.12);
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.6;
+  }
+  .wrap { max-width: 1000px; margin: 0 auto; padding: 56px 28px 72px; }
+
+  header h1 {
+    font-size: 1.9rem;
+    line-height: 1.2;
+    margin: 0 0 6px;
+    letter-spacing: -0.01em;
+  }
+  header .kicker {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+  header .meta { color: var(--text-dim); font-size: 0.92rem; }
+
+  h2 {
+    font-size: 1.22rem;
+    margin: 3.2rem 0 0.9rem;
+    letter-spacing: -0.01em;
+  }
+  h2 .num { color: var(--accent); font-family: var(--mono); margin-right: 8px; }
+  p { margin: 0.6rem 0; color: var(--text-dim); }
+  p strong, li strong { color: var(--text); }
+  code {
+    font-family: var(--mono);
+    font-size: 0.86em;
+    background: var(--panel-2);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 1px 6px;
+    color: var(--text);
+  }
+  ul, ol { margin: 0.7rem 0; padding-left: 1.4rem; }
+  li { margin: 0.4rem 0; color: var(--text-dim); }
+
+  pre {
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    overflow-x: auto;
+    font-family: var(--mono);
+    font-size: 0.84rem;
+    line-height: 1.55;
+    color: var(--text);
+    margin: 1rem 0;
+  }
+  pre .c { color: var(--text-faint); }
+  pre .k { color: #7cb7e8; }
+  pre .s { color: #a8d5a2; }
+
+  /* ---- diagrams ---- */
+  .diagram { margin: 1.4rem 0 0.4rem; font-family: var(--mono); font-size: 0.85rem; }
+  .layer {
+    border: 1px solid var(--border-strong);
+    border-radius: 8px;
+    padding: 11px 16px;
+    background: var(--panel);
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+  }
+  .layer .lib { color: var(--text); font-weight: 600; white-space: nowrap; }
+  .layer .desc { color: var(--text-faint); }
+  .arrow {
+    text-align: center;
+    color: var(--text-faint);
+    font-size: 0.8rem;
+    padding: 6px 0;
+  }
+
+  /* entry-level cards */
+  .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 1.2rem; }
+  .level {
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 8px;
+    padding: 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .level.core { border-top-color: var(--accent); }
+  .level.engine { border-top-color: var(--blue); }
+  .level.app { border-top-color: var(--ok); }
+  .level h3 { margin: 0; font-family: var(--mono); font-size: 0.95rem; }
+  .level .who { color: var(--text-faint); font-size: 0.85rem; min-height: 2.4em; }
+  .level .links {
+    font-family: var(--mono);
+    font-size: 0.82rem;
+    color: var(--text-dim);
+    background: var(--bg-soft);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+  }
+  .level .links .lbl { color: var(--text-faint); font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; }
+
+  /* pipeline */
+  .pipeline { display: flex; align-items: stretch; gap: 0; margin: 1.2rem 0; flex-wrap: wrap; }
+  .stage {
+    flex: 1;
+    min-width: 150px;
+    border: 1px solid var(--border-strong);
+    background: var(--panel);
+    padding: 12px 14px;
+    border-radius: 8px;
+  }
+  .stage + .stage { margin-left: 10px; }
+  .stage .t { color: var(--accent); font-family: var(--mono); font-size: 0.82rem; font-weight: 600; }
+  .stage .d { color: var(--text-faint); font-size: 0.84rem; margin-top: 4px; }
+  .stage .d code { font-size: 0.95em; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: 1rem; font-size: 0.92rem; }
+  th, td { text-align: left; padding: 8px 12px; border-bottom: 1px solid var(--border); }
+  th { color: var(--text-faint); font-weight: 600; font-family: var(--mono); font-size: 0.8rem; letter-spacing: 0.06em; text-transform: uppercase; }
+  td { color: var(--text-dim); }
+  td code { color: var(--text); }
+
+  .callout {
+    border: 1px solid var(--warn);
+    background: var(--warn-soft);
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 1rem 0;
+  }
+  .callout .title { color: var(--warn); font-weight: 600; font-family: var(--mono); font-size: 0.88rem; }
+  .callout p { margin: 0.35rem 0 0; }
+
+  footer {
+    margin-top: 4rem;
+    padding-top: 1.2rem;
+    border-top: 1px solid var(--border);
+    color: var(--text-faint);
+    font-size: 0.85rem;
+  }
+  .topbar { display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-bottom: 28px; }
+  .topbar a { color: var(--text-dim); font-family: var(--mono); font-size: 0.82rem; text-decoration: none; }
+  .topbar a:hover { color: var(--text); }
+  .lang-select {
+    background: var(--panel); color: var(--text-dim);
+    border: 1px solid var(--border); border-radius: 6px;
+    font: inherit; font-size: 0.8rem; padding: 4px 8px; cursor: pointer;
+  }
+  .lang-select:hover { color: var(--text); border-color: var(--border-strong); }
+  @media (max-width: 800px) {
+    .levels { grid-template-columns: 1fr; }
+    .stage { min-width: 100%; }
+    .stage + .stage { margin-left: 0; margin-top: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; animation: none !important; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="topbar">
+  <a href="index.html">← GMT</a>
+  <select class="lang-select" aria-label="语言" onchange="location.href=this.value">
+    <option value="/sdk-guide.html">English</option>
+    <option value="/de/sdk-guide.html">Deutsch</option>
+    <option value="/zh/sdk-guide.html" selected>中文</option>
+  </select>
+</nav>
+
+<header>
+  <div class="kicker">GMT · SDK 指南</div>
+  <h1>使用 GMT 开发</h1>
+  <p class="meta">需要包含什么、链接什么，以及代码必须遵守的约定——面向应用、引擎集成与无界面几何工具。</p>
+</header>
+
+<h2><span class="num">§1</span>选择你的入门层级</h2>
+<p>每个使用方都针对同一个包含根目录编译—— <code>sdk/Include/gmt</code> （另需
+  <code>sdk/Include</code> 以引入 Eigen、json 和 glm）。需要哪些头文件取决于你要构建什么：</p>
+
+<div class="levels">
+  <div class="level app">
+    <h3>1 · 完整应用</h3>
+    <div class="who">像 FairForm 这样的图形界面工具：打开模型、运行命令、渲染、撤销。</div>
+    <div class="links"><span class="lbl">链接</span><br>gmt.lib</div>
+  </div>
+  <div class="level engine">
+    <h3>2 · 引擎链</h3>
+    <div class="who">你希望逐模块显式使用场景图和实体。</div>
+    <div class="links"><span class="lbl">链接</span><br>gmt_app.lib<br>gmt_renderer.lib<br>gmt_core.lib</div>
+  </div>
+  <div class="level core">
+    <h3>3 · 无界面核心</h3>
+    <div class="who">纯数学与几何——无窗口、无 OpenGL、无场景。</div>
+    <div class="links"><span class="lbl">链接</span><br>gmt_core.lib</div>
+  </div>
+</div>
+
+<h2><span class="num">§2</span>三种包含方式</h2>
+
+<p><strong>应用层</strong> —— <code>application</code> 单例就是完整的命令接口（打开、绘制、裁剪、填充、撤销/重做、变换）：</p>
+<pre><span class="k">#include</span> <span class="s">&lt;GuiInterface/Application.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Graphics/SceneGraph.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Graphics/Engine.h&gt;</span>
+
+<span class="c">// gmt::application::instance()->read_file(fileName);   ……其余同理</span></pre>
+
+<p><strong>无界面核心</strong> ——仅包含曲面、BRep、裁剪与读取器：</p>
+<pre><span class="k">#include</span> <span class="s">&lt;Geometry/Surf/SurfaceModel.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Geometry/Surf/SurfaceModelFactory.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Geometry/Surf/SurfaceTrimming.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Common/IO/NxFilereader.h&gt;</span></pre>
+
+<p><strong>引擎链</strong> ——实体、场景与渲染器接口：</p>
+<pre><span class="k">#include</span> <span class="s">&lt;Graphics/NSidedPatchEntity.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Graphics/SceneGraph.h&gt;</span>
+<span class="k">#include</span> <span class="s">&lt;Interfaces/ISceneRenderer.h&gt;</span></pre>
+
+<h2><span class="num">§3</span>从 include 到 link 之间发生了什么</h2>
+<div class="pipeline">
+  <div class="stage"><div class="t">1 · 包含</div><div class="d">头文件，解析自 <code>sdk/Include/gmt</code></div></div>
+  <div class="stage"><div class="t">2 · 编译</div><div class="d">使用 <strong>同一 ABI 宏</strong> ，与已发布的库一致： <code>GMT_FLOAT</code> （以及 C++17 / MSVC）</div></div>
+  <div class="stage"><div class="t">3 · 链接</div><div class="d">匹配配置的库，相同的 CRT（<code>/MTd</code> 或 <code>/MT</code>)</div></div>
+  <div class="stage"><div class="t">4 · 运行</div><div class="d">符号解析成功；PDB 在调试构建中提供调试信息</div></div>
+</div>
+
+<div class="callout">
+  <div class="title">一条会悄无声息破坏构建的规则</div>
+  <p><code>GMT_FLOAT</code> 决定 <code>gmt_real</code> 是 <code>float</code> 还是 <code>double</code>。SDK 库在定义该宏的情况下编译——如果你的翻译单元遗漏了它，符号签名将不再匹配，链接器报告的缺失外部符号看起来就像拼写错误。</p>
+</div>
+
+<h2><span class="num">§4</span>一表看懂的约定</h2>
+<table>
+  <tr><th>要求</th><th>值</th><th>原因</th></tr>
+  <tr><td><code>GMT_FLOAT</code></td><td>已定义（预处理器）</td><td>这是 <code>gmt_real</code> 的 ABI——必须与库一致</td></tr>
+  <tr><td>C 运行时</td><td><code>/MTd</code> （调试、debugopt）· <code>/MT</code> （发布）</td><td>每个进程使用同一个 CRT；不一致会破坏跨边界的分配/释放</td></tr>
+  <tr><td>语言</td><td>C++17, MSVC, x64</td><td>库的构建配置</td></tr>
+  <tr><td>头文件卫生宏</td><td><code>NOMINMAX</code>, <code>_CRT_SECURE_NO_WARNINGS</code>, <code>_HAS_STD_BYTE=0</code></td><td>头文件依赖这些宏（与 windows.h 的相互作用）</td></tr>
+  <tr><td>OpenGL 头文件</td><td><code>sdk/Include/opengl</code> 位于包含路径中</td><td>仅层级 1 和 2 需要</td></tr>
+</table>
+
+<h2><span class="num">§5</span>可直接复制的使用方 CMakeLists</h2>
+<pre>cmake_minimum_required(VERSION 3.15)
+project(my_tool LANGUAGES CXX)
+
+set(SDK "C:/…/Blizzard/sdk")   # 你的 SDK 位置
+
+add_executable(my_tool main.cpp)
+
+target_include_directories(my_tool PRIVATE
+  ${SDK}/Include
+  ${SDK}/Include/gmt
+  ${SDK}/Include/opengl)          # 仅图形界面 / 引擎层级需要
+
+target_compile_definitions(my_tool PRIVATE
+  GMT_FLOAT NOMINMAX _CRT_SECURE_NO_WARNINGS _HAS_STD_BYTE=0)
+
+# 三选一：
+target_link_libraries(my_tool PRIVATE
+  $&lt;IF:$&lt;CONFIG:Release&gt;,${SDK}/lib/gmt/debugopt/X64/gmt.lib,${SDK}/lib/gmt/debug/X64/gmt.lib&gt;)</pre>
+
+<h2><span class="num">§6</span>库地图（回顾）</h2>
+<div class="diagram">
+  <div class="layer">
+    <span class="lib">gmt_core</span>
+    <span class="desc">数学 · 几何（曲面、BRep、裁剪）· 通用——无 GL，无界面</span>
+  </div>
+  <div class="arrow">▲ &nbsp;gmt_renderer 链接 gmt_core（包含路径只向下传递）</div>
+  <div class="layer">
+    <span class="lib">gmt_renderer</span>
+    <span class="desc">场景图 · 显示实体 · GL 渲染器</span>
+  </div>
+  <div class="arrow">▲ &nbsp;gmt_app 链接 gmt_renderer</div>
+  <div class="layer">
+    <span class="lib">gmt_app</span>
+    <span class="desc">应用层——命令、撤销、模型加载</span>
+  </div>
+  <div class="arrow">▲ &nbsp;gmt.lib = 三者合并成的单一归档（不用分别链接的便利）</div>
+</div>
+
+<footer>
+  GMT SDK 指南 · 生成于 2026-11-30 · 对应的 README 位于
+  <code>sdk/lib/gmt/README.txt</code> ，与这些库放在一起。
+</footer>
+
+</div>
+</body>
+</html>

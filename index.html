@@ -5,6 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="description" content="GMT — a three-library C++17 toolkit for NURBS surface modeling: headless core, OpenGL renderer, and an interactive application layer.">
 <title>GMT — Geometry Modeling Toolkit</title>
+<link rel="alternate" hreflang="en" href="https://gmt-numerics.com/">
+<link rel="alternate" hreflang="de" href="https://gmt-numerics.com/de/">
+<link rel="alternate" hreflang="zh" href="https://gmt-numerics.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://gmt-numerics.com/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23141b22'/%3E%3Cpath%20d='M8%2022%20Q16%2014%2024%2022'%20stroke='%234cc2c4'%20stroke-width='2.5'%20fill='none'%20stroke-linecap='round'/%3E%3Ccircle%20cx='24'%20cy='22'%20r='2.6'%20fill='%234cc2c4'/%3E%3C/svg%3E">
 <style>
   :root {
@@ -90,6 +94,12 @@
   }
   .nav-links a:hover { color: var(--text); text-decoration: none; }
   .nav-links a.active { color: var(--accent); }
+  .lang-select {
+    background: transparent; color: var(--text-dim);
+    border: 1px solid var(--border); border-radius: var(--r2);
+    font: inherit; font-size: 0.8rem; padding: 4px 8px; cursor: pointer;
+  }
+  .lang-select:hover { color: var(--text); border-color: var(--border-strong); }
   .btn {
     display: inline-flex; align-items: center; gap: 8px;
     font-family: var(--mono); font-size: 0.86rem; font-weight: 600;
@@ -331,6 +341,11 @@
       <a href="#features">Features</a>
       <a href="#sdk">SDK</a>
       <a href="#quickstart">Quick start</a>
+      <select class="lang-select" aria-label="Language" onchange="location.href=this.value">
+        <option value="/" selected>English</option>
+        <option value="/de/">Deutsch</option>
+        <option value="/zh/">中文</option>
+      </select>
       <a class="btn primary" href="sdk-guide.html">SDK guide</a>
     </div>
   </div>
@@ -615,10 +630,10 @@
   <div class="foot-inner">
     <div>
       GMT · geometry modeling toolkit<br>
-      <span class="foot-mono">local development build · served on this machine</span>
+      <span class="foot-mono">gmt-numerics.com</span>
     </div>
     <div style="text-align: right;">
-      <a href="sdk-guide.html">SDK guide</a> · <a href="connect.html">Phone access</a> · <a href="#top">Back to top</a><br>
+      <a href="sdk-guide.html">SDK guide</a> · <a href="#top">Back to top</a><br>
       <span class="foot-mono">generated 2026-12-16</span>
     </div>
   </div>

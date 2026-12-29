@@ -1,0 +1,689 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="GMT — 面向 NURBS 曲面建模的三库式 C++17 工具包：无界面核心、OpenGL 渲染器，以及交互式应用层。">
+<title>GMT — 几何建模工具包</title>
+<link rel="alternate" hreflang="en" href="https://gmt-numerics.com/">
+<link rel="alternate" hreflang="de" href="https://gmt-numerics.com/de/">
+<link rel="alternate" hreflang="zh" href="https://gmt-numerics.com/zh/">
+<link rel="alternate" hreflang="x-default" href="https://gmt-numerics.com/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='7'%20fill='%23141b22'/%3E%3Cpath%20d='M8%2022%20Q16%2014%2024%2022'%20stroke='%234cc2c4'%20stroke-width='2.5'%20fill='none'%20stroke-linecap='round'/%3E%3Ccircle%20cx='24'%20cy='22'%20r='2.6'%20fill='%234cc2c4'/%3E%3C/svg%3E">
+<style>
+  :root {
+    /* palette — shared with docs/sdk-guide.html */
+    --bg: #14181d;
+    --bg-soft: #1a2027;
+    --panel: #1f262e;
+    --panel-2: #242c35;
+    --border: #2f3944;
+    --border-strong: #3d4a57;
+    --text: #e8ecef;
+    --text-dim: #a6b2bd;
+    --text-faint: #7d8994;
+    --accent: #4cc2c4;
+    --accent-soft: rgba(76, 194, 196, 0.14);
+    --blue: #5b8def;
+    --blue-soft: rgba(91, 141, 239, 0.14);
+    --ok: #7bc47f;
+    --ok-soft: rgba(123, 196, 127, 0.14);
+    --warn: #e2b050;
+    /* type */
+    --mono: ui-monospace, "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+    --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+    /* spacing scale (px) */
+    --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 24px;
+    --s6: 32px; --s7: 48px; --s8: 64px; --s9: 96px;
+    /* radius */
+    --r1: 4px; --r2: 8px; --r3: 12px;
+  }
+  * { box-sizing: border-box; }
+  html { color-scheme: dark; scroll-behavior: smooth; scroll-padding-top: 76px; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 15.5px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--accent-soft); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .skip {
+    position: absolute; left: -9999px; top: 0;
+    background: var(--accent); color: #0d1114; padding: 10px 16px; border-radius: 0 0 var(--r2) 0;
+    font-weight: 600; z-index: 100;
+  }
+  .skip:focus { left: 0; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: var(--r1); }
+
+  .wrap { max-width: 1060px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- nav ---------- */
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(20, 24, 29, 0.86);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  nav.scrolled { border-bottom-color: var(--border-strong); }
+  .nav-inner {
+    max-width: 1060px; margin: 0 auto; padding: 0 28px;
+    height: 60px; display: flex; align-items: center; gap: var(--s6);
+  }
+  .brand { display: flex; align-items: center; gap: 10px; font-family: var(--mono); font-weight: 700; font-size: 1rem; color: var(--text); letter-spacing: 0.02em; }
+  .brand:hover { text-decoration: none; }
+  .brand .mark {
+    width: 26px; height: 26px; border-radius: 6px; flex: none;
+    border: 1.5px solid var(--accent);
+    background:
+      linear-gradient(var(--accent), var(--accent)) 6px 6px / 2px 2px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) 13px 6px / 2px 2px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) 6px 13px / 2px 2px no-repeat,
+      linear-gradient(var(--accent), var(--accent)) 13px 13px / 2px 2px no-repeat,
+      linear-gradient(var(--accent-soft), var(--accent-soft));
+    box-shadow: inset 0 0 0 0 transparent;
+  }
+  .nav-links { display: flex; gap: var(--s5); margin-left: auto; align-items: center; }
+  .nav-links a {
+    color: var(--text-dim); font-size: 0.92rem;
+    transition: color 160ms ease;
+  }
+  .nav-links a:hover { color: var(--text); text-decoration: none; }
+  .nav-links a.active { color: var(--accent); }
+  .lang-select {
+    background: transparent; color: var(--text-dim);
+    border: 1px solid var(--border); border-radius: var(--r2);
+    font: inherit; font-size: 0.8rem; padding: 4px 8px; cursor: pointer;
+  }
+  .lang-select:hover { color: var(--text); border-color: var(--border-strong); }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-family: var(--mono); font-size: 0.86rem; font-weight: 600;
+    border-radius: var(--r2); padding: 9px 16px;
+    border: 1px solid var(--border-strong);
+    background: var(--panel-2); color: var(--text);
+    transition: background 160ms ease, border-color 160ms ease, transform 160ms ease;
+    white-space: nowrap;
+  }
+  .btn:hover { background: #2a3440; border-color: var(--text-faint); text-decoration: none; }
+  .btn:active { transform: translateY(1px); }
+  .btn.primary {
+    background: var(--accent); border-color: var(--accent); color: #0d1114;
+  }
+  .btn.primary:hover { background: #5dd3d5; border-color: #5dd3d5; }
+  .btn.ghost { background: transparent; }
+
+  /* ---------- hero ---------- */
+  .hero { position: relative; overflow: hidden; border-bottom: 1px solid var(--border); }
+  .hero::before {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(640px 340px at 82% 38%, rgba(76, 194, 196, 0.07), transparent 70%),
+      linear-gradient(rgba(63, 74, 87, 0.16) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(63, 74, 87, 0.16) 1px, transparent 1px);
+    background-size: auto, 44px 44px, 44px 44px;
+    mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent 92%);
+    -webkit-mask-image: linear-gradient(to bottom, rgba(0,0,0,0.9), transparent 92%);
+  }
+  .hero-inner {
+    position: relative;
+    max-width: 1060px; margin: 0 auto; padding: var(--s9) 28px var(--s8);
+    display: grid; grid-template-columns: 1.1fr 0.9fr; gap: var(--s7); align-items: center;
+  }
+  .kicker {
+    font-family: var(--mono); font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent);
+    margin-bottom: var(--s4);
+  }
+  .hero h1 {
+    font-size: clamp(2.6rem, 5.5vw, 4rem);
+    line-height: 1.02; margin: 0 0 var(--s4);
+    letter-spacing: -0.02em; font-weight: 700;
+  }
+  .hero h1 .dot { color: var(--accent); }
+  .hero .lead { font-size: 1.12rem; color: var(--text-dim); max-width: 34em; margin: 0 0 var(--s6); }
+  .hero .lead strong { color: var(--text); font-weight: 600; }
+  .hero-actions { display: flex; gap: var(--s3); flex-wrap: wrap; margin-bottom: var(--s6); }
+  .hero-facts {
+    display: flex; flex-wrap: wrap; gap: var(--s2) var(--s5);
+    font-family: var(--mono); font-size: 0.78rem; color: var(--text-faint);
+    border-top: 1px solid var(--border); padding-top: var(--s4);
+  }
+  .hero-facts span { display: inline-flex; align-items: center; gap: 8px; }
+  .hero-facts span::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: var(--accent); opacity: 0.7; }
+
+  .hero-art { position: relative; }
+  .hero-art svg { width: 100%; height: auto; display: block; }
+  .surf { fill: none; stroke: var(--accent); stroke-width: 1.4; opacity: 0.85; }
+  .surf.hl { stroke: var(--blue); stroke-width: 2; opacity: 0.95; }
+  .net { fill: none; stroke: var(--border-strong); stroke-width: 1; stroke-dasharray: 3 4; opacity: 0.8; }
+  .cp { fill: var(--bg); stroke: var(--text-faint); stroke-width: 1.2; }
+  .pole { fill: var(--accent); filter: drop-shadow(0 0 6px rgba(76, 194, 196, 0.9)); }
+  .pole-ring { fill: none; stroke: var(--accent); stroke-width: 1.2; opacity: 0.55; }
+  .pole-tag {
+    font-family: var(--mono); font-size: 11px; fill: var(--accent);
+  }
+  .art-caption {
+    position: absolute; right: 8px; bottom: 6px;
+    font-family: var(--mono); font-size: 0.72rem; color: var(--text-faint);
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+
+  /* ---------- sections ---------- */
+  section { padding: var(--s8) 0; }
+  section.alt { background: var(--bg-soft); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+  .sec-head { margin-bottom: var(--s6); max-width: 46em; }
+  .sec-head h2 {
+    font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+    line-height: 1.2; margin: 0 0 var(--s3); letter-spacing: -0.01em;
+  }
+  .sec-head p { margin: 0; color: var(--text-dim); }
+  .num { color: var(--accent); font-family: var(--mono); font-weight: 600; margin-right: 8px; font-size: 0.85em; }
+
+  /* overview */
+  .overview-grid { display: grid; grid-template-columns: 1.2fr 1fr; gap: var(--s7); align-items: start; }
+  .overview-grid p { margin: 0 0 var(--s4); color: var(--text-dim); }
+  .overview-grid p strong { color: var(--text); }
+  table.facts { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+  table.facts th, table.facts td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  table.facts th { color: var(--text-faint); font-family: var(--mono); font-size: 0.74rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; white-space: nowrap; }
+  table.facts td { color: var(--text-dim); }
+  table.facts td code { color: var(--text); }
+
+  /* libraries diagram */
+  .diagram { margin: 0 0 var(--s6); font-family: var(--mono); font-size: 0.86rem; }
+  .layer {
+    border: 1px solid var(--border-strong); border-radius: var(--r2);
+    padding: 14px 18px; background: var(--panel);
+    display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap;
+  }
+  .layer .lib { color: var(--text); font-weight: 700; white-space: nowrap; }
+  .layer .lib small { color: var(--text-faint); font-weight: 400; font-size: 0.78em; margin-left: 6px; }
+  .layer .desc { color: var(--text-faint); }
+  .arrow { text-align: center; color: var(--text-faint); font-size: 0.78rem; padding: 7px 0; }
+  .arrow b { color: var(--text-dim); font-weight: 600; }
+  .lib-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
+  .lib-card {
+    background: var(--panel); border: 1px solid var(--border);
+    border-top: 3px solid var(--accent); border-radius: var(--r2);
+    padding: var(--s5);
+  }
+  .lib-card.engine { border-top-color: var(--blue); }
+  .lib-card.app { border-top-color: var(--ok); }
+  .lib-card h3 { margin: 0 0 4px; font-family: var(--mono); font-size: 0.98rem; }
+  .lib-card .who { color: var(--text-faint); font-size: 0.86rem; margin-bottom: var(--s3); }
+  .lib-card ul { margin: 0; padding-left: 1.15rem; color: var(--text-dim); font-size: 0.9rem; }
+  .lib-card li { margin: 0.3rem 0; }
+  .lib-card li::marker { color: var(--accent); }
+  .lib-card.engine li::marker { color: var(--blue); }
+  .lib-card.app li::marker { color: var(--ok); }
+
+  /* features */
+  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
+  .feature {
+    background: var(--panel); border: 1px solid var(--border);
+    border-radius: var(--r2); padding: var(--s5);
+    transition: border-color 180ms ease, transform 180ms ease;
+  }
+  .feature:hover { border-color: var(--border-strong); transform: translateY(-2px); }
+  .feature .t { font-family: var(--mono); font-weight: 600; font-size: 0.92rem; color: var(--text); display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+  .feature .t::before { content: ""; width: 8px; height: 8px; border-radius: 2px; background: var(--accent); flex: none; }
+  .feature:nth-child(3n+2) .t::before { background: var(--blue); }
+  .feature:nth-child(3n) .t::before { background: var(--ok); }
+  .feature p { margin: 0; color: var(--text-dim); font-size: 0.92rem; }
+
+  /* sdk levels */
+  .levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--s4); }
+  .level {
+    background: var(--panel); border: 1px solid var(--border);
+    border-top: 3px solid var(--accent); border-radius: var(--r2);
+    padding: var(--s5); display: flex; flex-direction: column; gap: 10px;
+  }
+  .level.engine { border-top-color: var(--blue); }
+  .level.core { border-top-color: var(--ok); }
+  .level h3 { margin: 0; font-family: var(--mono); font-size: 0.98rem; }
+  .level .who { color: var(--text-faint); font-size: 0.88rem; min-height: 2.6em; }
+  .level .links {
+    font-family: var(--mono); font-size: 0.83rem; color: var(--text-dim);
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: 6px; padding: 10px 12px; margin-top: auto;
+  }
+  .level .links .lbl { color: var(--text-faint); font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; display: block; margin-bottom: 4px; }
+
+  /* quick start */
+  .codeblock { position: relative; margin: 0; }
+  pre {
+    background: var(--bg-soft); border: 1px solid var(--border);
+    border-radius: var(--r2); padding: 18px 20px; overflow-x: auto;
+    font-family: var(--mono); font-size: 0.84rem; line-height: 1.55;
+    color: var(--text); margin: 0;
+  }
+  pre .c { color: var(--text-faint); }
+  pre .k { color: #7cb7e8; }
+  pre .s { color: #a8d5a2; }
+  .copy {
+    position: absolute; top: 10px; right: 10px;
+    font-family: var(--mono); font-size: 0.74rem; font-weight: 600;
+    background: var(--panel-2); color: var(--text-dim);
+    border: 1px solid var(--border-strong); border-radius: 6px;
+    padding: 5px 10px; cursor: pointer;
+    transition: color 150ms ease, border-color 150ms ease;
+  }
+  .copy:hover { color: var(--text); border-color: var(--text-faint); }
+  .copy.done { color: var(--ok); border-color: var(--ok); }
+  .pipeline { display: flex; gap: var(--s3); margin-top: var(--s5); flex-wrap: wrap; }
+  .stage {
+    flex: 1; min-width: 180px;
+    border: 1px solid var(--border-strong); background: var(--panel);
+    padding: 13px 15px; border-radius: var(--r2);
+  }
+  .stage .t { color: var(--accent); font-family: var(--mono); font-size: 0.82rem; font-weight: 600; }
+  .stage .d { color: var(--text-faint); font-size: 0.85rem; margin-top: 4px; }
+  .stage .d code { color: var(--text-dim); }
+  .note {
+    border: 1px solid var(--warn); background: rgba(226, 176, 80, 0.12);
+    border-radius: var(--r2); padding: 13px 17px; margin-top: var(--s5);
+    font-size: 0.92rem; color: var(--text-dim);
+  }
+  .note .title { color: var(--warn); font-weight: 600; font-family: var(--mono); font-size: 0.86rem; display: block; margin-bottom: 2px; }
+  .note code { color: var(--text); }
+
+  /* footer */
+  footer {
+    border-top: 1px solid var(--border); padding: var(--s6) 0 var(--s7);
+    color: var(--text-faint); font-size: 0.85rem;
+  }
+  .foot-inner { max-width: 1060px; margin: 0 auto; padding: 0 28px; display: flex; justify-content: space-between; gap: var(--s4); flex-wrap: wrap; }
+  .foot-inner a { color: var(--text-dim); }
+  .foot-inner a:hover { color: var(--text); }
+  .foot-mono { font-family: var(--mono); font-size: 0.78rem; }
+
+  /* reveal */
+  .reveal { opacity: 0; transform: translateY(10px); transition: opacity 380ms ease-out, transform 380ms ease-out; }
+  .reveal.visible { opacity: 1; transform: none; }
+
+  /* responsive */
+  @media (max-width: 980px) {
+    .hero-inner { grid-template-columns: 1fr; padding-top: var(--s8); }
+    .hero-art { max-width: 480px; margin: 0 auto; }
+    .overview-grid { grid-template-columns: 1fr; }
+    .lib-cards, .features, .levels { grid-template-columns: 1fr 1fr; }
+  }
+  @media (max-width: 700px) {
+    .nav-links a:not(.btn) { display: none; }
+    .lib-cards, .features, .levels { grid-template-columns: 1fr; }
+    .stage { min-width: 100%; }
+    section { padding: var(--s7) 0; }
+    .hero-inner { padding-top: var(--s7); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { transition: none !important; animation: none !important; }
+    html { scroll-behavior: auto; }
+    .reveal { opacity: 1; transform: none; }
+  }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">跳到主要内容</a>
+
+<nav id="nav">
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="GMT 首页">
+      <span class="mark" aria-hidden="true"></span> GMT
+    </a>
+    <div class="nav-links">
+      <a href="#overview">概览</a>
+      <a href="#libraries">库</a>
+      <a href="#features">功能</a>
+      <a href="#sdk">SDK</a>
+      <a href="#quickstart">快速开始</a>
+      <select class="lang-select" aria-label="语言" onchange="location.href=this.value">
+        <option value="/">English</option>
+        <option value="/de/">Deutsch</option>
+        <option value="/zh/" selected>中文</option>
+      </select>
+      <a class="btn primary" href="sdk-guide.html">SDK 指南</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="hero-inner">
+    <div>
+      <div class="kicker">几何建模工具包 · C++17</div>
+      <h1>GMT<span class="dot">.</span></h1>
+      <p class="lead">
+        面向 <strong>NURBS 曲面建模</strong>的三库式 C++ 工具包：无界面核心提供精确几何与裁剪，另有 OpenGL 场景图，以及带命令、撤销和实时编辑的交互式应用层。
+      </p>
+      <div class="hero-actions">
+        <a class="btn primary" href="sdk-guide.html">阅读 SDK 指南 →</a>
+        <a class="btn" href="#libraries">整体架构</a>
+      </div>
+      <div class="hero-facts">
+        <span>C++17 · MSVC · x64</span>
+        <span>无界面或 OpenGL</span>
+        <span>内置 Eigen · json · glm</span>
+        <span>静态库，统一 CRT</span>
+      </div>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 520 420" role="img" aria-label="带控制网格的 NURBS 曲面片">
+        <!-- control net -->
+        <polyline class="net" points="58,330 150,318 245,312 340,320 438,336"/>
+        <polyline class="net" points="64,264 152,246 246,234 340,248 434,268"/>
+        <polyline class="net" points="68,198 154,172 248,158 342,176 432,204"/>
+        <polyline class="net" points="64,132 152,104 248,90 344,108 436,138"/>
+        <polyline class="net" points="60,74 150,48 250,38 352,52 448,80"/>
+        <polyline class="net" points="58,330 64,264 68,198 64,132 60,74"/>
+        <polyline class="net" points="150,318 152,246 154,172 152,104 150,48"/>
+        <polyline class="net" points="245,312 246,234 248,158 248,90 250,38"/>
+        <polyline class="net" points="340,320 340,248 342,176 344,108 352,52"/>
+        <polyline class="net" points="438,336 434,268 432,204 436,138 448,80"/>
+        <!-- surface iso-curves -->
+        <path class="surf" d="M 58,330 C 73.3,328.0 118.8,321.0 150,318 C 181.2,315.0 213.3,311.7 245,312 C 276.7,312.3 307.8,316.0 340,320 C 372.2,324.0 421.7,333.3 438,336"/>
+        <path class="surf" d="M 64,264 C 78.7,261.0 121.7,251.0 152,246 C 182.3,241.0 214.7,233.7 246,234 C 277.3,234.3 308.7,242.3 340,248 C 371.3,253.7 418.3,264.7 434,268"/>
+        <path class="surf hl" d="M 68,198 C 82.3,193.7 124.0,178.7 154,172 C 184.0,165.3 216.7,157.3 248,158 C 279.3,158.7 311.3,168.3 342,176 C 372.7,183.7 417.0,199.3 432,204"/>
+        <path class="surf" d="M 64,132 C 78.7,127.3 121.3,111.0 152,104 C 182.7,97.0 216.0,89.3 248,90 C 280.0,90.7 312.7,100.0 344,108 C 375.3,116.0 420.7,133.0 436,138"/>
+        <path class="surf" d="M 60,74 C 75.0,69.7 118.3,54.0 150,48 C 181.7,42.0 216.3,37.3 250,38 C 283.7,38.7 319.0,45.0 352,52 C 385.0,59.0 432.0,75.3 448,80"/>
+        <path class="surf" d="M 58,330 C 59.0,319.0 62.3,286.0 64,264 C 65.7,242.0 68.0,220.0 68,198 C 68.0,176.0 65.3,152.7 64,132 C 62.7,111.3 60.7,83.7 60,74"/>
+        <path class="surf" d="M 150,318 C 150.3,306.0 151.3,270.3 152,246 C 152.7,221.7 154.0,195.7 154,172 C 154.0,148.3 152.7,124.7 152,104 C 151.3,83.3 150.3,57.3 150,48"/>
+        <path class="surf" d="M 245,312 C 245.2,299.0 245.5,259.7 246,234 C 246.5,208.3 247.7,182.0 248,158 C 248.3,134.0 247.7,110.0 248,90 C 248.3,70.0 249.7,46.7 250,38"/>
+        <path class="surf" d="M 340,320 C 340.0,308.0 339.7,272.0 340,248 C 340.3,224.0 341.3,199.3 342,176 C 342.7,152.7 342.3,128.7 344,108 C 345.7,87.3 350.7,61.3 352,52"/>
+        <path class="surf" d="M 438,336 C 437.3,324.7 435.0,290.0 434,268 C 433.0,246.0 431.7,225.7 432,204 C 432.3,182.3 433.3,158.7 436,138 C 438.7,117.3 446.0,89.7 448,80"/>
+        <!-- control points -->
+        <circle cx="58" cy="330" r="3.2" class="cp"/><circle cx="150" cy="318" r="3.2" class="cp"/><circle cx="245" cy="312" r="3.2" class="cp"/><circle cx="340" cy="320" r="3.2" class="cp"/><circle cx="438" cy="336" r="3.2" class="cp"/>
+        <circle cx="64" cy="264" r="3.2" class="cp"/><circle cx="152" cy="246" r="3.2" class="cp"/><circle cx="246" cy="234" r="3.2" class="cp"/><circle cx="340" cy="248" r="3.2" class="cp"/><circle cx="434" cy="268" r="3.2" class="cp"/>
+        <circle cx="68" cy="198" r="3.2" class="cp"/><circle cx="154" cy="172" r="3.2" class="cp"/><circle cx="342" cy="176" r="3.2" class="cp"/><circle cx="432" cy="204" r="3.2" class="cp"/>
+        <circle cx="64" cy="132" r="3.2" class="cp"/><circle cx="152" cy="104" r="3.2" class="cp"/><circle cx="248" cy="90" r="3.2" class="cp"/><circle cx="344" cy="108" r="3.2" class="cp"/><circle cx="436" cy="138" r="3.2" class="cp"/>
+        <circle cx="60" cy="74" r="3.2" class="cp"/><circle cx="150" cy="48" r="3.2" class="cp"/><circle cx="250" cy="38" r="3.2" class="cp"/><circle cx="352" cy="52" r="3.2" class="cp"/><circle cx="448" cy="80" r="3.2" class="cp"/>
+        <!-- selected pole -->
+        <circle cx="248" cy="158" r="11" class="pole-ring"/>
+        <circle cx="248" cy="158" r="5.5" class="pole"/>
+        <text class="pole-tag" x="266" y="152">极点</text>
+      </svg>
+      <div class="art-caption">双三次曲面片 · 5×5 控制网格</div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section id="overview">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2><span class="num">§1</span>GMT 是什么</h2>
+      <p>一套 C++17 代码库，三个库，一个包含根目录。核心之上的部分都是可选的——数学与几何栈以无界面方式运行。</p>
+    </div>
+    <div class="overview-grid">
+      <div class="reveal">
+        <p>
+          <strong>GMT</strong> 是一个围绕 NURBS 构建的几何建模工具包：精确曲面、BRep 数据与裁剪都位于
+          <code>gmt_core</code> 中，不需要窗口、OpenGL 或场景图。渲染器层和应用层在核心之上增加了显示实体、GL 渲染器以及交互式编辑工具——实时 Edit-CV 拖拽、极点多选编辑、曲面拉动和斑马线分析。
+        </p>
+        <p>
+          这些库以静态库形式发布，共用同一个包含根目录（<code>sdk/Include/gmt</code>），使用方可根据需要链接其中一个或全部三个库——从完整的图形界面工具，到只处理几何的批处理转换器。
+        </p>
+      </div>
+      <div class="reveal">
+        <table class="facts">
+          <tr><th>语言</th><td>C++17 · MSVC · x64</td></tr>
+          <tr><th>ABI 开关</th><td><code>GMT_FLOAT</code> — <code>gmt_real</code> ，可设为 float 或 double</td></tr>
+          <tr><th>运行时</th><td>静态 CRT： <code>/MTd</code> debug · <code>/MT</code> 发布</td></tr>
+          <tr><th>头文件</th><td><code>sdk/Include/gmt</code> + Eigen、json、glm、OpenGL</td></tr>
+          <tr><th>无界面</th><td>核心 = 仅数学 + 几何，无窗口</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="libraries">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2><span class="num">§2</span>三个库</h2>
+      <p>依赖关系单向流动—— <code>app → renderer → core</code> ——且每个库都是独立的 CMake 项目。</p>
+    </div>
+    <div class="diagram reveal">
+      <div class="layer">
+        <span class="lib">gmt_core <small>无界面</small></span>
+        <span class="desc">数学 · 几何（曲面、BRep、裁剪）· 通用</span>
+      </div>
+      <div class="arrow">▲ &nbsp;<b>gmt_renderer</b> 链接 <b>gmt_core</b> ——包含路径只向下传递</div>
+      <div class="layer">
+        <span class="lib">gmt_renderer</span>
+        <span class="desc">场景图 · 显示实体 · GL 渲染器</span>
+      </div>
+      <div class="arrow">▲ &nbsp;<b>gmt_app</b> 链接 <b>gmt_renderer</b></div>
+      <div class="layer">
+        <span class="lib">gmt_app</span>
+        <span class="desc">应用层——命令、撤销、模型加载</span>
+      </div>
+      <div class="arrow">▲ &nbsp;<b>gmt.lib</b> = 三者合并成的单一归档（不用分别链接的便利）</div>
+    </div>
+    <div class="lib-cards">
+      <div class="lib-card reveal">
+        <h3>gmt_core</h3>
+        <div class="who">数学 · 几何 · 通用——无 GL、无场景</div>
+        <ul>
+          <li>NURBS 曲面与 BRep 数据</li>
+          <li>曲面裁剪与重新镶嵌</li>
+          <li>用于补洞的 N 边形极曲面片</li>
+          <li>NX 文件读取器</li>
+        </ul>
+      </div>
+      <div class="lib-card engine reveal">
+        <h3>gmt_renderer</h3>
+        <div class="who">场景图 · 显示实体 · GL 渲染器</div>
+        <ul>
+          <li>场景图与显示实体</li>
+          <li>编译的显示列表，每帧一次渲染</li>
+          <li>实时镶嵌显示</li>
+          <li>斑马线 / 曲率着色</li>
+        </ul>
+      </div>
+      <div class="lib-card app reveal">
+        <h3>gmt_app</h3>
+        <div class="who">应用层——命令、撤销、模型加载</div>
+        <ul>
+          <li>带撤销 / 重做的命令接口</li>
+          <li>Edit-CV、分组与拉动工具</li>
+          <li>变换与设置</li>
+          <li>通过核心读取器加载模型</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="features">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2><span class="num">§3</span>曲面编辑，实时</h2>
+      <p>这些编辑工具直接作用于核心存储的同一份精确几何——在显示之前不做任何近似。</p>
+    </div>
+    <div class="features">
+      <div class="feature reveal">
+        <div class="t">Edit-CV 拖拽</div>
+        <p>抓住控制点并锁定坐标轴拖拽。松开即细化（release-to-refine）会自适应重新镶嵌，每帧一次干净的渲染，无闪烁。</p>
+      </div>
+      <div class="feature reveal">
+        <div class="t">曲面拉动</div>
+        <p>在 NURBS 曲面上任选一点，通过最小变化的跨度求解使其变形——形状跟随你的手，而不是控制网格。</p>
+      </div>
+      <div class="feature reveal">
+        <div class="t">极点多选编辑</div>
+        <p>笼式分组移动：多选极点并一起拖拽，在曲面片上平滑衰减。</p>
+      </div>
+      <div class="feature reveal">
+        <div class="t">边界锁定的面</div>
+        <p>在边界极点保持锁定的同时编辑 NX 面；裁剪区域实时重新镶嵌，面不会撕裂。</p>
+      </div>
+      <div class="feature reveal">
+        <div class="t">斑马线分析</div>
+        <p>曲率图着色在编辑时实时更新，光顺问题一出现就能看见。</p>
+      </div>
+      <div class="feature reveal">
+        <div class="t">无界面核心</div>
+        <p>整个数学与几何栈无需窗口即可运行——可用于批处理工具、转换器和测试。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="sdk">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2><span class="num">§4</span>选择你的入门层级</h2>
+      <p>每个使用方都针对同一个包含根目录编译。需要哪些头文件取决于你要构建什么。</p>
+    </div>
+    <div class="levels">
+      <div class="level app reveal">
+        <h3>1 · 完整应用</h3>
+        <div class="who">图形界面工具：打开模型、运行命令、渲染、撤销。</div>
+        <div class="links"><span class="lbl">链接</span>gmt.lib</div>
+      </div>
+      <div class="level engine reveal">
+        <h3>2 · 引擎链</h3>
+        <div class="who">你希望逐模块显式使用场景图和实体。</div>
+        <div class="links"><span class="lbl">链接</span>gmt_app.lib · gmt_renderer.lib · gmt_core.lib</div>
+      </div>
+      <div class="level core reveal">
+        <h3>3 · 无界面核心</h3>
+        <div class="who">纯数学与几何——无窗口、无 OpenGL、无场景。</div>
+        <div class="links"><span class="lbl">链接</span>gmt_core.lib</div>
+      </div>
+    </div>
+    <p class="reveal" style="color: var(--text-faint); font-size: 0.9rem; margin-top: var(--s5);">
+      完整约定——ABI 宏、CRT、头文件规范以及使用方的 CMake——见
+      <a href="sdk-guide.html">SDK 指南</a>.
+    </p>
+  </div>
+</section>
+
+<section id="quickstart">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <h2><span class="num">§5</span>快速开始</h2>
+      <p>一个链接无界面核心的使用方 CMakeLists——从零到精确几何的最短路径。</p>
+    </div>
+    <div class="codeblock reveal">
+      <button class="copy" data-target="cmake-snippet">复制</button>
+      <pre id="cmake-snippet"><span class="k">cmake_minimum_required</span>(VERSION 3.15)
+<span class="k">project</span>(my_tool LANGUAGES CXX)
+
+<span class="k">set</span>(SDK <span class="s">"C:/…/sdk"</span>)            <span class="c"># 你的 GMT SDK 位置</span>
+
+<span class="k">add_executable</span>(my_tool main.cpp)
+
+<span class="k">target_include_directories</span>(my_tool PRIVATE
+  ${SDK}/Include ${SDK}/Include/gmt)
+
+<span class="k">target_compile_definitions</span>(my_tool PRIVATE
+  GMT_FLOAT NOMINMAX _CRT_SECURE_NO_WARNINGS _HAS_STD_BYTE=0)
+
+<span class="c"># 仅链接核心；引擎或图形界面层级请追加 gmt_renderer.lib / gmt_app.lib</span>
+<span class="k">target_link_libraries</span>(my_tool PRIVATE ${SDK}/lib/gmt/debug/X64/gmt_core.lib)</pre>
+    </div>
+    <div class="pipeline reveal">
+      <div class="stage"><div class="t">1 · 包含</div><div class="d">头文件，解析自 <code>sdk/Include/gmt</code></div></div>
+      <div class="stage"><div class="t">2 · 编译</div><div class="d">与已发布库相同的 ABI 宏： <code>GMT_FLOAT</code>，C++17 / MSVC</div></div>
+      <div class="stage"><div class="t">3 · 链接</div><div class="d">匹配配置的库，相同的 CRT（<code>/MTd</code> 或 <code>/MT</code>)</div></div>
+      <div class="stage"><div class="t">4 · 运行</div><div class="d">符号解析成功；PDB 在调试构建中提供调试信息</div></div>
+    </div>
+    <div class="note reveal">
+      <span class="title">一条会悄无声息破坏构建的规则</span>
+      <code>GMT_FLOAT</code> 决定 <code>gmt_real</code> 是 <code>float</code> 还是
+      <code>double</code>。SDK 库在定义该宏的情况下编译——如果你的翻译单元遗漏了它，符号签名将不再匹配，链接器报告的缺失外部符号看起来就像拼写错误。
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div>
+      GMT · 几何建模工具包<br>
+      <span class="foot-mono">gmt-numerics.com</span>
+    </div>
+    <div style="text-align: right;">
+      <a href="sdk-guide.html">SDK 指南</a> · <a href="#top">返回顶部</a><br>
+      <span class="foot-mono">生成于 2026-12-16</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    // nav shadow on scroll
+    var nav = document.getElementById("nav");
+    var onScroll = function () {
+      nav.classList.toggle("scrolled", window.scrollY > 8);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    // reveal on scroll
+    var items = document.querySelectorAll(".reveal");
+    if (reduced || !("IntersectionObserver" in window)) {
+      items.forEach(function (el) { el.classList.add("visible"); });
+    } else {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (e.isIntersecting) { e.target.classList.add("visible"); io.unobserve(e.target); }
+        });
+      }, { threshold: 0.12, rootMargin: "0px 0px -8% 0px" });
+      items.forEach(function (el) { io.observe(el); });
+    }
+
+    // active section in nav
+    var links = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[href^='#']"));
+    var sections = links.map(function (a) {
+      return document.querySelector(a.getAttribute("href"));
+    }).filter(Boolean);
+    if ("IntersectionObserver" in window) {
+      var spy = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          links.forEach(function (a) {
+            a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id);
+          });
+        });
+      }, { rootMargin: "-40% 0px -55% 0px" });
+      sections.forEach(function (s) { spy.observe(s); });
+    }
+
+    // copy button
+    document.querySelectorAll(".copy").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var target = document.getElementById(btn.getAttribute("data-target"));
+        if (!target) return;
+        var text = target.innerText;
+        function done() {
+          btn.textContent = "已复制";
+          btn.classList.add("done");
+          setTimeout(function () { btn.textContent = "复制"; btn.classList.remove("done"); }, 1600);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(done).catch(function () { fallback(); });
+        } else { fallback(); }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = text; document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); } catch (e) {}
+          document.body.removeChild(ta);
+          done();
+        }
+      });
+    });
+  })();
+</script>
+</body>
+</html>
