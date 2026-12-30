@@ -325,6 +325,19 @@
 <h2><span class="num">§3</span>Verifizierte Ergebnisse</h2>
 <p>Beim N-seitigen NX-Testmodell reproduziert das Plug-in GMTs Zahlen exakt: Die Split-Collar-G2-Füllung erzeugt 18 Patches (3 × 6 Sektoren), G2 zum Rand (Randkrümmungsdifferenz ≤ 0,003), C2 zwischen den Patches. Beim getrimmten Modell gelten dieselben ehrlichen Fallbacks wie in GMT: Hat die Lochkontur Ecken, meldet der Füller den G1-Fallback mit dem gemessenen Tangentenknick.</p>
 
+<h2><span class="num">&sect;4</span>Installation</h2>
+<p>Zwei Wege, das Plug-in in Rhino 9 zu bekommen.</p>
+<p><strong>Das fertige Plug-in installieren (empfohlen)</strong></p>
+<ol>
+  <li>Rhino 9 starten.</li>
+  <li>Den Befehl PluginManager ausführen, auf Installieren&hellip; klicken und gmt_rhino.rhp auswählen.</li>
+  <li>Rhino neu starten &mdash; das Plug-in erscheint als &bdquo;gmt Bridge&ldquo;, und die Gmt&hellip;-Befehle stehen zur Verfügung.</li>
+</ol>
+<p><strong>Aus dem Quellcode bauen (Entwickler)</strong></p>
+<p>Voraussetzungen: Rhino 9 mit dem C++-SDK (developer.rhino3d.com &rarr; Rhino 9 C/C++ SDK), Visual Studio 2026 mit dem v145-Toolset, CMake und die gmt_core-Quellen.</p>
+<pre>cmake -S gmt_rhino -B gmt_rhino/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DRHINO_SDK_ROOT="C:/Program Files/Rhino 9 SDK" -DBLIZZARD_SDK=&lt;sdk&gt; -DGMT_CORE_SRC=&lt;gmt_core&gt;
+cmake --build gmt_rhino/build</pre>
+<p>Der Build läuft in einer Visual-Studio-2026-Entwicklerumgebung (das SDK verlangt das v145-Toolset); anschließend die gebaute gmt_rhino.rhp wie oben über PluginManager installieren.</p>
 <footer>
   GMT · Rhino-Brücke · Screenshots vom 2026-12-30
   <span class="foot-contact">Contact: <a href="mailto:wg@gmt-numerics.com">wg@gmt-numerics.com</a> · <a href="tel:+14236729202">+1 423-672-9202</a></span>

@@ -325,6 +325,19 @@
 <h2><span class="num">§3</span>نتایج تأییدشده</h2>
 <p>روی مدل آزمایشی N-وجهی NX، افزونه اعداد GMT را دقیقاً بازتولید می‌کند: پرکنندهٔ G2 با یقهٔ تفکیک‌شده ۱۸ وصله (۳ × ۶ بخش) می‌سازد، G2 نسبت به پیرامون (اختلاف انحنای لبه ≤ ۰٫۰۰۳) و C2 میان وصله‌ها. روی مدل برش‌خورده همان عقب‌نشینی‌های صادقانهٔ GMT اعمال می‌شود: وقتی خط لبهٔ حفره گوشه دارد، پرکننده عقب‌نشینی G1 را همراه با زاویهٔ مماسی اندازه‌گیری‌شده گزارش می‌کند.</p>
 
+<h2><span class="num">&sect;4</span>نصب</h2>
+<p>دو راه برای افزودن افزونه به Rhino 9.</p>
+<p><strong>نصب افزونهٔ ساخته‌شده (توصیه‌شده)</strong></p>
+<ol>
+  <li>Rhino 9 را راه‌اندازی کنید.</li>
+  <li>فرمان PluginManager را اجرا کنید، روی Install&hellip; کلیک کنید و gmt_rhino.rhp را انتخاب کنید.</li>
+  <li>Rhino را دوباره راه‌اندازی کنید &mdash; افزونه به‌صورت &laquo;gmt Bridge&raquo; ظاهر می‌شود و فرمان‌های Gmt&hellip; در دسترس‌اند.</li>
+</ol>
+<p><strong>ساخت از روی کد منبع (توسعه‌دهندگان)</strong></p>
+<p>پیش‌نیازها: Rhino 9 با C++ SDK (developer.rhino3d.com &rarr; Rhino 9 C/C++ SDK)، Visual Studio 2026 با ابزار v145، CMake و کد منبع gmt_core.</p>
+<pre>cmake -S gmt_rhino -B gmt_rhino/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DRHINO_SDK_ROOT="C:/Program Files/Rhino 9 SDK" -DBLIZZARD_SDK=&lt;sdk&gt; -DGMT_CORE_SRC=&lt;gmt_core&gt;
+cmake --build gmt_rhino/build</pre>
+<p>ساخت را در محیط توسعهٔ Visual Studio 2026 انجام دهید (SDK به ابزار v145 نیاز دارد)، سپس gmt_rhino.rhp ساخته‌شده را مانند بالا از طریق PluginManager نصب کنید.</p>
 <footer>
   GMT · پل Rhino · تصاویر 2026-12-30
   <span class="foot-contact">Contact: <a href="mailto:wg@gmt-numerics.com">wg@gmt-numerics.com</a> · <a href="tel:+14236729202">+1 423-672-9202</a></span>

@@ -325,6 +325,19 @@
 <h2><span class="num">§3</span>Kết quả đã kiểm chứng</h2>
 <p>Trên mô hình thử nghiệm N-cạnh của NX, plug-in tái tạo chính xác các con số của GMT: phép lấp G2 vòng cổ tách tạo 18 miếng vá (3 × 6 cung), G2 với phần bao quanh (sai lệch độ cong mép ≤ 0,003), C2 giữa các miếng vá. Trên mô hình đã cắt xén, các phép lùi trung thực của GMT được áp dụng: khi đường viền lỗ có góc, bộ lấp báo cáo phép lùi G1 kèm góc quay tiếp tuyến đã đo.</p>
 
+<h2><span class="num">&sect;4</span>Cài đặt</h2>
+<p>Hai cách đưa plug-in vào Rhino 9.</p>
+<p><strong>Cài đặt plug-in đã biên dịch (khuyến nghị)</strong></p>
+<ol>
+  <li>Khởi động Rhino 9.</li>
+  <li>Chạy lệnh PluginManager, bấm Install&hellip; và chọn gmt_rhino.rhp.</li>
+  <li>Khởi động lại Rhino &mdash; plug-in hiện ra với tên &ldquo;gmt Bridge&rdquo; và các lệnh Gmt&hellip; sẵn sàng dùng.</li>
+</ol>
+<p><strong>Biên dịch từ mã nguồn (nhà phát triển)</strong></p>
+<p>Yêu cầu: Rhino 9 kèm C++ SDK (developer.rhino3d.com &rarr; Rhino 9 C/C++ SDK), Visual Studio 2026 với bộ công cụ v145, CMake và mã nguồn gmt_core.</p>
+<pre>cmake -S gmt_rhino -B gmt_rhino/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DRHINO_SDK_ROOT="C:/Program Files/Rhino 9 SDK" -DBLIZZARD_SDK=&lt;sdk&gt; -DGMT_CORE_SRC=&lt;gmt_core&gt;
+cmake --build gmt_rhino/build</pre>
+<p>Hãy biên dịch trong môi trường nhà phát triển Visual Studio 2026 (SDK cần bộ công cụ v145), rồi cài gmt_rhino.rhp đã biên dịch qua PluginManager như trên.</p>
 <footer>
   GMT · Cầu nối Rhino · ảnh chụp 2026-12-30
   <span class="foot-contact">Contact: <a href="mailto:wg@gmt-numerics.com">wg@gmt-numerics.com</a> · <a href="tel:+14236729202">+1 423-672-9202</a></span>

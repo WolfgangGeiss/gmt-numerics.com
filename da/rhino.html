@@ -325,6 +325,19 @@
 <h2><span class="num">§3</span>Verificerede resultater</h2>
 <p>På den N-sidede NX-testmodel gengiver pluginnet GMTs tal præcist: split-krave-G2-fyldningen giver 18 patches (3 × 6 sektorer), G2 til omgivelsen (kantkrumningsforskel ≤ 0,003), C2 mellem patcherne. På den trimmede model gælder de samme ærlige falback-løsninger som i GMT: har hulkonturen hjørner, rapporterer fylderen G1-falbacken med den målte tangentdrejning.</p>
 
+<h2><span class="num">&sect;4</span>Installation</h2>
+<p>To måder at få pluginnet ind i Rhino 9.</p>
+<p><strong>Installer det byggede plugin (anbefalet)</strong></p>
+<ol>
+  <li>Start Rhino 9.</li>
+  <li>Kør kommandoen PluginManager, klik på Install&hellip; og vælg gmt_rhino.rhp.</li>
+  <li>Genstart Rhino &mdash; pluginnet vises som &bdquo;gmt Bridge&rdquo;, og Gmt&hellip;-kommandoerne er klar.</li>
+</ol>
+<p><strong>Byg fra kilden (udviklere)</strong></p>
+<p>Krav: Rhino 9 med C++ SDK (developer.rhino3d.com &rarr; Rhino 9 C/C++ SDK), Visual Studio 2026 med v145-værktøjssættet, CMake og gmt_core-kilderne.</p>
+<pre>cmake -S gmt_rhino -B gmt_rhino/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DRHINO_SDK_ROOT="C:/Program Files/Rhino 9 SDK" -DBLIZZARD_SDK=&lt;sdk&gt; -DGMT_CORE_SRC=&lt;gmt_core&gt;
+cmake --build gmt_rhino/build</pre>
+<p>Byg i et Visual Studio 2026-udviklermiljø (SDK&rsquo;et kræver v145-værktøjssættet), og installer derefter den byggede gmt_rhino.rhp via PluginManager som ovenfor.</p>
 <footer>
   GMT · Rhino-bro · skærmbilleder fra 2026-12-30
   <span class="foot-contact">Contact: <a href="mailto:wg@gmt-numerics.com">wg@gmt-numerics.com</a> · <a href="tel:+14236729202">+1 423-672-9202</a></span>

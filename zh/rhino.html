@@ -325,6 +325,19 @@
 <h2><span class="num">§3</span>验证结果</h2>
 <p>在 N 边 NX 测试模型上，插件精确复现 GMT 的数据：分割领 G2 填充生成 18 个面片（3 × 6 扇区），对周边 G2（边缘曲率差 ≤ 0.003），面片之间 C2。在裁剪模型上适用与 GMT 相同的如实回退：当孔轮廓带角点时，填充器会报告 G1 回退并给出实测转角。</p>
 
+<h2><span class="num">&sect;4</span>安装</h2>
+<p>有两种方式将插件装入 Rhino 9。</p>
+<p><strong>安装已编译的插件（推荐）</strong></p>
+<ol>
+  <li>启动 Rhino 9。</li>
+  <li>运行 PluginManager 命令，点击 Install&hellip;（安装&hellip;）并选择 gmt_rhino.rhp。</li>
+  <li>重启 Rhino &mdash; 插件会以&ldquo;gmt Bridge&rdquo;出现，Gmt&hellip; 命令即可使用。</li>
+</ol>
+<p><strong>从源码构建（开发者）</strong></p>
+<p>要求：带 C++ SDK 的 Rhino 9（developer.rhino3d.com &rarr; Rhino 9 C/C++ SDK）、带 v145 工具集的 Visual Studio 2026、CMake 以及 gmt_core 源码。</p>
+<pre>cmake -S gmt_rhino -B gmt_rhino/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DRHINO_SDK_ROOT="C:/Program Files/Rhino 9 SDK" -DBLIZZARD_SDK=&lt;sdk&gt; -DGMT_CORE_SRC=&lt;gmt_core&gt;
+cmake --build gmt_rhino/build</pre>
+<p>请在 Visual Studio 2026 开发环境中构建（SDK 需要 v145 工具集），然后按上述方法通过 PluginManager 安装生成的 gmt_rhino.rhp。</p>
 <footer>
   GMT · Rhino 桥接 · 截图 2026-12-30
   <span class="foot-contact">Contact: <a href="mailto:wg@gmt-numerics.com">wg@gmt-numerics.com</a> · <a href="tel:+14236729202">+1 423-672-9202</a></span>

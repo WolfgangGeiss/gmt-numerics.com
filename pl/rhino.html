@@ -325,6 +325,19 @@
 <h2><span class="num">§3</span>Zweryfikowane wyniki</h2>
 <p>Na N-bocznym modelu testowym NX wtyczka odtwarza dokładnie liczby GMT: wypełnienie G2 z dzielonymi kołnierzami daje 18 łat (3 × 6 sektorów), G2 do otoczenia (różnica krzywizny krawędzi ≤ 0,003), C2 między łatami. Na modelu przyciętym obowiązują te same uczciwe zastępstwa co w GMT: gdy obrys otworu ma narożniki, wypełniacz zgłasza zastępstwo G1 wraz ze zmierzonym zakrętem stycznej.</p>
 
+<h2><span class="num">&sect;4</span>Instalacja</h2>
+<p>Dwa sposoby instalacji wtyczki w Rhino 9.</p>
+<p><strong>Instalacja gotowej wtyczki (zalecane)</strong></p>
+<ol>
+  <li>Uruchom Rhino 9.</li>
+  <li>Wykonaj polecenie PluginManager, kliknij Install&hellip; (Zainstaluj&hellip;) i wybierz gmt_rhino.rhp.</li>
+  <li>Uruchom Rhino ponownie &mdash; wtyczka pojawi się jako &bdquo;gmt Bridge&rdquo;, a polecenia Gmt&hellip; będą dostępne.</li>
+</ol>
+<p><strong>Budowa ze źródeł (programiści)</strong></p>
+<p>Wymagania: Rhino 9 z C++ SDK (developer.rhino3d.com &rarr; Rhino 9 C/C++ SDK), Visual Studio 2026 z zestawem narzędzi v145, CMake i źródła gmt_core.</p>
+<pre>cmake -S gmt_rhino -B gmt_rhino/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DRHINO_SDK_ROOT="C:/Program Files/Rhino 9 SDK" -DBLIZZARD_SDK=&lt;sdk&gt; -DGMT_CORE_SRC=&lt;gmt_core&gt;
+cmake --build gmt_rhino/build</pre>
+<p>Buduj w środowisku deweloperskim Visual Studio 2026 (SDK wymaga zestawu v145), a następnie zainstaluj zbudowaną gmt_rhino.rhp przez PluginManager, jak wyżej.</p>
 <footer>
   GMT · Most Rhino · zrzuty z 2026-12-30
   <span class="foot-contact">Contact: <a href="mailto:wg@gmt-numerics.com">wg@gmt-numerics.com</a> · <a href="tel:+14236729202">+1 423-672-9202</a></span>
