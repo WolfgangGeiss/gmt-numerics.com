@@ -334,7 +334,16 @@
   <li>Khởi động lại Rhino &mdash; plug-in hiện ra với tên &ldquo;gmt Bridge&rdquo; và các lệnh Gmt&hellip; sẵn sàng dùng.</li>
 </ol>
 <p><strong>Biên dịch từ mã nguồn (nhà phát triển)</strong></p>
-<p>Yêu cầu: Rhino 9 kèm C++ SDK (developer.rhino3d.com &rarr; Rhino 9 C/C++ SDK), Visual Studio 2026 với bộ công cụ v145, CMake và mã nguồn gmt_core.</p>
+<p>Các mô-đun cần thiết:</p>
+<ol>
+  <li><strong>Rhino 9</strong> — ứng dụng đích (plug-in được nạp vào đó). <a href="https://www.rhino3d.com/download/">rhino3d.com/download</a>.</li>
+  <li><strong>Rhino 9 C/C++ SDK</strong> — các tệp tiêu đề và thư viện nhập khẩu (RhinoCore.lib, opennurbs.lib). <a href="https://www.rhino3d.com/download/rhino-sdk/9/latest">Tải Rhino 9 C/C++ SDK</a>.</li>
+  <li><strong>gmt_core</strong> — mã nguồn lõi hình học.</li>
+  <li><strong>Blizzard SDK</strong> — các tệp tiêu đề bên thứ ba mà gmt_core phụ thuộc (glm, JSON, Eigen, openNURBS 8.17, …).</li>
+  <li><strong>Visual Studio 2026</strong> với bộ công cụ C++ v145 — <a href="https://visualstudio.microsoft.com/downloads/">visualstudio.microsoft.com</a>.</li>
+  <li><strong>CMake</strong> (hệ thống biên dịch) — <a href="https://cmake.org/download/">cmake.org/download</a>.</li>
+  <li><strong>Ninja</strong> (công cụ biên dịch) — <a href="https://ninja-build.org/">ninja-build.org</a>.</li>
+</ol>
 <pre>cmake -S gmt_rhino -B gmt_rhino/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DRHINO_SDK_ROOT="C:/Program Files/Rhino 9 SDK" -DBLIZZARD_SDK=&lt;sdk&gt; -DGMT_CORE_SRC=&lt;gmt_core&gt;
 cmake --build gmt_rhino/build</pre>
 <p>Hãy biên dịch trong môi trường nhà phát triển Visual Studio 2026 (SDK cần bộ công cụ v145), rồi cài gmt_rhino.rhp đã biên dịch qua PluginManager như trên.</p>

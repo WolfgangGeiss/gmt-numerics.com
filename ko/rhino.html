@@ -334,7 +334,16 @@
   <li>Rhino를 다시 시작합니다 &mdash; 플러그인이 &ldquo;gmt Bridge&rdquo;로 나타나고 Gmt&hellip; 명령을 사용할 수 있습니다.</li>
 </ol>
 <p><strong>소스에서 빌드(개발자)</strong></p>
-<p>요구 사항: C++ SDK가 포함된 Rhino 9(developer.rhino3d.com &rarr; Rhino 9 C/C++ SDK), v145 도구 집합의 Visual Studio 2026, CMake, gmt_core 소스.</p>
+<p>필요한 모듈:</p>
+<ol>
+  <li><strong>Rhino 9</strong> — 대상 애플리케이션(플러그인이 로드됨). <a href="https://www.rhino3d.com/download/">rhino3d.com/download</a>.</li>
+  <li><strong>Rhino 9 C/C++ SDK</strong> — 헤더와 임포트 라이브러리(RhinoCore.lib, opennurbs.lib). <a href="https://www.rhino3d.com/download/rhino-sdk/9/latest">Rhino 9 C/C++ SDK 다운로드</a>.</li>
+  <li><strong>gmt_core</strong> — 지오메트리 코어 소스.</li>
+  <li><strong>Blizzard SDK</strong> — gmt_core가 의존하는 서드파티 헤더(glm, JSON, Eigen, openNURBS 8.17 등).</li>
+  <li><strong>Visual Studio 2026</strong>(v145 C++ 도구 집합) — <a href="https://visualstudio.microsoft.com/downloads/">visualstudio.microsoft.com</a>.</li>
+  <li><strong>CMake</strong>(빌드 시스템) — <a href="https://cmake.org/download/">cmake.org/download</a>.</li>
+  <li><strong>Ninja</strong>(빌드 도구) — <a href="https://ninja-build.org/">ninja-build.org</a>.</li>
+</ol>
 <pre>cmake -S gmt_rhino -B gmt_rhino/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DRHINO_SDK_ROOT="C:/Program Files/Rhino 9 SDK" -DBLIZZARD_SDK=&lt;sdk&gt; -DGMT_CORE_SRC=&lt;gmt_core&gt;
 cmake --build gmt_rhino/build</pre>
 <p>Visual Studio 2026 개발자 환경에서 빌드하세요(SDK는 v145 도구 집합 필요). 빌드된 gmt_rhino.rhp는 위와 같이 PluginManager로 설치합니다.</p>

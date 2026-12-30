@@ -334,7 +334,16 @@
   <li>Restart Rhino &mdash; the plug-in appears as &ldquo;gmt Bridge&rdquo; and the Gmt&hellip; commands are available.</li>
 </ol>
 <p><strong>Build from source (developers)</strong></p>
-<p>Requirements: Rhino 9 with the C++ SDK (developer.rhino3d.com &rarr; Rhino 9 C/C++ SDK), Visual Studio 2026 with the v145 toolset, CMake and the gmt_core sources.</p>
+<p>Required modules:</p>
+<ol>
+  <li><strong>Rhino 9</strong> — the target application (the plug-in loads into it). <a href="https://www.rhino3d.com/download/">rhino3d.com/download</a>.</li>
+  <li><strong>Rhino 9 C/C++ SDK</strong> — the headers and import libraries (RhinoCore.lib, opennurbs.lib). <a href="https://www.rhino3d.com/download/rhino-sdk/9/latest">Download the Rhino 9 C/C++ SDK</a>.</li>
+  <li><strong>gmt_core</strong> — the geometry core sources.</li>
+  <li><strong>Blizzard SDK</strong> — the third-party headers gmt_core depends on (glm, JSON, Eigen, openNURBS 8.17, …).</li>
+  <li><strong>Visual Studio 2026</strong> with the v145 C++ toolset — <a href="https://visualstudio.microsoft.com/downloads/">visualstudio.microsoft.com</a>.</li>
+  <li><strong>CMake</strong> (build system) — <a href="https://cmake.org/download/">cmake.org/download</a>.</li>
+  <li><strong>Ninja</strong> (build tool) — <a href="https://ninja-build.org/">ninja-build.org</a>.</li>
+</ol>
 <pre>cmake -S gmt_rhino -B gmt_rhino/build -G Ninja -DCMAKE_BUILD_TYPE=Release -DRHINO_SDK_ROOT="C:/Program Files/Rhino 9 SDK" -DBLIZZARD_SDK=&lt;sdk&gt; -DGMT_CORE_SRC=&lt;gmt_core&gt;
 cmake --build gmt_rhino/build</pre>
 <p>Run the build in a Visual Studio 2026 developer environment (the SDK requires the v145 toolset), then install the built gmt_rhino.rhp via PluginManager as above.</p>
