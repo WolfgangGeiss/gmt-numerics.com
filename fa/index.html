@@ -136,6 +136,7 @@
   }
   .lang-menu .lang-list a:hover { background: var(--panel-2); color: var(--text); text-decoration: none; }
   .lang-menu .lang-list a[aria-current="page"] { color: var(--accent); }
+  .lang-menu .lang-list .menu-head { display: block; padding: 8px 14px 4px; font-size: 0.76rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-faint); font-family: var(--mono); }
   .flag { width: 18px; height: 12px; border-radius: 2px; flex: none; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.14); }
   html[dir="rtl"] .nav-links { margin-left: 0; margin-right: auto; }
   html[dir="rtl"] .num { margin-right: 0; margin-left: 8px; }
@@ -388,12 +389,7 @@
       <a href="#features">ویژگی‌ها</a>
       <a href="#sdk">SDK</a>
       <a href="#quickstart">شروع سریع</a>
-        <details class="lang-menu">
-    <summary aria-label="Plugins"><span>افزونه‌ها</span><span class="chev" aria-hidden="true">▾</span></summary>
-    <div class="lang-list">
-      <a href="rhino.html">Rhino</a>
-    </div>
-  </details>
+
 <details class="lang-menu">
         <summary aria-label="بیشتر"><span>بیشتر</span><span class="chev" aria-hidden="true">▾</span></summary>
         <div class="lang-list">
@@ -408,6 +404,9 @@
           <a href="nx.html">NX</a>
           <a href="polar-nurbs.html">Polar NURBS</a>
           <a href="pccm.html">PCCM</a>
+          <span class="menu-head">افزونه‌ها</span>
+          <a href="rhino.html">Rhino</a>
+          
           <a href="about.html">درباره</a>
         </div>
       </details>
